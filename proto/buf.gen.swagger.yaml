@@ -1,0 +1,19 @@
+# 该文件由 Ignite 自动生成。可以编辑文件内容，
+# 但不要修改文件名或路径。
+#
+# 文件名：buf.gen.swagger.yaml
+#
+version: v2
+plugins:
+  - local:
+      [
+        "go",
+        "tool",
+        "github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2",
+      ]
+    out: .
+    opt:
+      - logtostderr=true
+      - openapi_naming_strategy=fqn
+      - json_names_for_fields=false
+      - generate_unbound_methods=false

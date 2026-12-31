@@ -1,0 +1,217 @@
+syntax = "proto3";
+package orchain.registry.v1;
+
+import "amino/amino.proto";
+import "cosmos/msg/v1/msg.proto";
+import "cosmos/base/v1beta1/coin.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+import "orchain/registry/v1/params.proto";
+
+option go_package = "orchain/x/registry/types";
+
+// Msg 定义模块交易服务。
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  // RegisterAgent 注册由签名者拥有的新 Agent 记录。
+  rpc RegisterAgent(MsgRegisterAgent) returns (MsgRegisterAgentResponse);
+
+  // UpdateAgent 更新已有 Agent 记录的可变字段。
+  rpc UpdateAgent(MsgUpdateAgent) returns (MsgUpdateAgentResponse);
+
+  // RegisterWorkflow 注册由签名者拥有的新 Workflow 记录。
+  rpc RegisterWorkflow(MsgRegisterWorkflow) returns (MsgRegisterWorkflowResponse);
+
+  // UpdateWorkflow 更新已有 Workflow 记录的可变字段。
+  rpc UpdateWorkflow(MsgUpdateWorkflow) returns (MsgUpdateWorkflowResponse);
+
+  // UpdateParams 由当前 Tokenomics Admin 本人签名更新完整模块参数。
+  // Admin 接受交接后，三个业务模块同步使用新身份。
+  rpc UpdateParams(MsgUpdateParams) returns (MsgUpdateParamsResponse);
+}
+
+// MsgRegisterAgent 注册新的 Agent 链上记录。
+message MsgRegisterAgent {
+  option (cosmos.msg.v1.signer) = "creator";
+  option (amino.name) = "orchain/x/registry/MsgRegisterAgent";
+  // 字段 13 曾传递单 Run 最大预算；全局授权模型不再接受该参数。
+  reserved 13;
+
+  // creator 是新 Agent 的所有者账户。
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // name 是 Agent 展示名称。
+  string name = 2;
+
+  // summary 是 Agent 简短描述。
+  string summary = 3;
+
+  // agent_type 用于分类 Agent 能力。
+  string agent_type = 4;
+
+  // cover_uri 指向链下封面媒体。
+  string cover_uri = 5;
+
+  // price_uor 是 fixed 模式单次调用价格，denom 必须固定为 uor。
+  cosmos.base.v1beta1.Coin price_uor = 6 [(gogoproto.nullable) = false];
+
+  // metadata_uri 指向完整链下元数据。
+  string metadata_uri = 7;
+
+  // billing_mode 表示 Agent 计费模式，必须显式为 fixed 或 token。
+  string billing_mode = 8;
+
+  // base_uor 是 token 模式每次运行的基础 OR 费用。
+  cosmos.base.v1beta1.Coin base_uor = 9 [(gogoproto.nullable) = false];
+
+  // input_token_rate_uor 是每 token_rate_unit 输入 tokens 消耗的 OR 费用。
+  cosmos.base.v1beta1.Coin input_token_rate_uor = 10 [(gogoproto.nullable) = false];
+
+  // output_token_rate_uor 是每 token_rate_unit 输出 tokens 消耗的 OR 费用。
+  cosmos.base.v1beta1.Coin output_token_rate_uor = 11 [(gogoproto.nullable) = false];
+
+  // token_rate_unit 是 token 费率单位。
+  uint64 token_rate_unit = 12;
+
+}
+
+// MsgRegisterAgentResponse 返回新分配的 Agent ID。
+message MsgRegisterAgentResponse {
+  // agent_id 是新创建 Agent 的主键。
+  uint64 agent_id = 1;
+}
+
+// MsgUpdateAgent 更新 Agent 可变字段。
+message MsgUpdateAgent {
+  option (cosmos.msg.v1.signer) = "creator";
+  option (amino.name) = "orchain/x/registry/MsgUpdateAgent";
+  // 字段 14 曾传递单 Run 最大预算；更新 Agent 时也不得重新引入该限制。
+  reserved 14;
+
+  // creator 必须是 Agent 当前所有者。
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // agent_id 标识要更新的 Agent。
+  uint64 agent_id = 2;
+
+  // name 是更新后的 Agent 展示名称。
+  string name = 3;
+
+  // summary 是更新后的 Agent 简短描述。
+  string summary = 4;
+
+  // cover_uri 指向更新后的链下封面媒体。
+  string cover_uri = 5;
+
+  // price_uor 是更新后的 fixed 模式单次调用 OR 价格。
+  cosmos.base.v1beta1.Coin price_uor = 6 [(gogoproto.nullable) = false];
+
+  // status 是更新后的 Agent 状态：active、paused 或 disabled。
+  string status = 7;
+
+  // metadata_uri 指向更新后的完整链下元数据。
+  string metadata_uri = 8;
+
+  // billing_mode 表示 Agent 计费模式，必须显式为 fixed 或 token。
+  string billing_mode = 9;
+
+  // base_uor 是 token 模式每次运行的基础 OR 费用。
+  cosmos.base.v1beta1.Coin base_uor = 10 [(gogoproto.nullable) = false];
+
+  // input_token_rate_uor 是每 token_rate_unit 输入 tokens 消耗的 OR 费用。
+  cosmos.base.v1beta1.Coin input_token_rate_uor = 11 [(gogoproto.nullable) = false];
+
+  // output_token_rate_uor 是每 token_rate_unit 输出 tokens 消耗的 OR 费用。
+  cosmos.base.v1beta1.Coin output_token_rate_uor = 12 [(gogoproto.nullable) = false];
+
+  // token_rate_unit 是 token 费率单位。
+  uint64 token_rate_unit = 13;
+
+}
+
+// MsgUpdateAgentResponse 为空，因为请求中已经提供 Agent ID。
+message MsgUpdateAgentResponse {}
+
+// MsgRegisterWorkflow 注册新的 Workflow 链上记录。
+message MsgRegisterWorkflow {
+  option (cosmos.msg.v1.signer) = "creator";
+  option (amino.name) = "orchain/x/registry/MsgRegisterWorkflow";
+
+  // creator 是新 Workflow 的所有者账户。
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // name 是 Workflow 展示名称。
+  string name = 2;
+
+  // summary 是 Workflow 简短描述。
+  string summary = 3;
+
+  // price_uor 是执行一次 Workflow 的固定 OR 价格。
+  cosmos.base.v1beta1.Coin price_uor = 4 [(gogoproto.nullable) = false];
+
+  // step_count 是 Workflow 步骤数量。
+  uint32 step_count = 5;
+
+  // metadata_uri 指向完整链下 Workflow 元数据。
+  string metadata_uri = 6;
+}
+
+// MsgRegisterWorkflowResponse 返回新分配的 Workflow ID。
+message MsgRegisterWorkflowResponse {
+  // workflow_id 是新创建 Workflow 的主键。
+  uint64 workflow_id = 1;
+}
+
+// MsgUpdateWorkflow 更新 Workflow 可变字段。
+message MsgUpdateWorkflow {
+  option (cosmos.msg.v1.signer) = "creator";
+  option (amino.name) = "orchain/x/registry/MsgUpdateWorkflow";
+
+  // creator 必须是 Workflow 当前所有者。
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // workflow_id 标识要更新的 Workflow。
+  uint64 workflow_id = 2;
+
+  // name 是更新后的 Workflow 展示名称。
+  string name = 3;
+
+  // summary 是更新后的 Workflow 简短描述。
+  string summary = 4;
+
+  // price_uor 是更新后的单次执行 Workflow OR 价格。
+  cosmos.base.v1beta1.Coin price_uor = 5 [(gogoproto.nullable) = false];
+
+  // step_count 是更新后的 Workflow 步骤数量。
+  uint32 step_count = 6;
+
+  // status 是更新后的 Workflow 状态：active、paused 或 disabled。
+  string status = 7;
+
+  // metadata_uri 指向更新后的完整链下 Workflow 元数据。
+  string metadata_uri = 8;
+}
+
+// MsgUpdateWorkflowResponse 为空，因为请求中已经提供 Workflow ID。
+message MsgUpdateWorkflowResponse {}
+
+// MsgUpdateParams 是 Msg/UpdateParams 的请求类型。
+message MsgUpdateParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "orchain/x/registry/MsgUpdateParams";
+
+  // authority 是真实签名的当前 Tokenomics Admin 地址；候选或历史管理员均无权更新。
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // params 定义要更新的模块参数。
+  //
+  // 注意：必须提供全部参数。
+  Params params = 2 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// MsgUpdateParamsResponse 定义执行 MsgUpdateParams 后的响应结构。
+message MsgUpdateParamsResponse {}

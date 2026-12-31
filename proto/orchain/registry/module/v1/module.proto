@@ -1,0 +1,15 @@
+syntax = "proto3";
+package orchain.registry.module.v1;
+
+import "cosmos/app/v1alpha1/module.proto";
+
+option go_package = "orchain/x/registry/types";
+
+// Module 是模块配置对象。
+message Module {
+  option (cosmos.app.v1alpha1.module) = {go_import: "orchain/x/registry"};
+
+  // authority 定义自定义模块 authority。
+  // 未设置时默认使用治理模块。
+  string authority = 1;
+}

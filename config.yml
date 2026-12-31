@@ -1,0 +1,90 @@
+validation: sovereign
+version: 1
+build:
+    main: cmd/originsd
+    binary: originsd
+    proto:
+        path: proto
+accounts:
+    - name: alice
+      # alice 同时是 Ignite 验证者；1,025,000 OR 可覆盖 1,024,000 OR 自质押，
+      # 并保留 1,000 OR 用于 1 gwei gas 和业务 E2E。该账户只用于本地开发，不代表主网分配。
+      coins:
+        - 1025000000000000000000000uor
+    - name: bob
+      # 旧脚手架的 10^8 uor 低于单个 gas 单位，改为 1000 OR 后才能实际发送交易。
+      coins:
+        - 1000000000000000000000uor
+faucet:
+    name: bob
+    # 本地 Faucet 每次提供 10 OR，足够完成钱包、precompile 与结算联调；该配置不用于生产链。
+    coins:
+        - 10000000000000000000uor
+    host: 0.0.0.0:4500
+# Ignite v29 会把 genesis 下的字段深度合并到生成文件；固定 chain_id 可与钱包/API 的链身份保持一致。
+genesis:
+    chain_id: origins-dev-2
+    app_state:
+        ortokenomics:
+            # 模板不预置管理员。创建本地配置副本并填入专用的开发账户公开地址。
+            admin: ""
+        run:
+            params:
+                # Run 和 Resource 的运行参数在创世时校验，使用各自的开发执行器地址。
+                default_run_operator: ""
+        resource:
+            params:
+                default_resource_operator: ""
+client:
+    openapi:
+        path: docs/static/openapi.json
+        exclude_list: []
+default_denom: uor
+validators:
+    - name: alice
+      # Ignite 开发入口使用协议规定的 1,024,000 OR 验证者准入底线；
+      # 三节点默认等额质押，后续链上仍允许合法追加委托。
+      bonded: 1024000000000000000000000uor
+      # Ignite 独立生成 gentx，显式采用默认 30%、最高 30%、单次最大调整 2 个百分点。
+      gentx:
+        commission-rate: "0.30"
+        commission-max-rate: "0.30"
+        commission-max-change-rate: "0.02"
+    - name: validator1
+      bonded: 1024000000000000000000000uor
+      gentx:
+        commission-rate: "0.30"
+        commission-max-rate: "0.30"
+        commission-max-change-rate: "0.02"
+      app:
+        api:
+            address: 0.0.0.0:1327
+        grpc:
+            address: 0.0.0.0:9100
+        grpc-web:
+            address: 0.0.0.0:9101
+      config:
+        p2p:
+            laddr: 0.0.0.0:26666
+        rpc:
+            laddr: 0.0.0.0:26667
+            pprof_laddr: 0.0.0.0:6070
+    - name: validator2
+      bonded: 1024000000000000000000000uor
+      gentx:
+        commission-rate: "0.30"
+        commission-max-rate: "0.30"
+        commission-max-change-rate: "0.02"
+      app:
+        api:
+            address: 0.0.0.0:1337
+        grpc:
+            address: 0.0.0.0:9110
+        grpc-web:
+            address: 0.0.0.0:9111
+      config:
+        p2p:
+            laddr: 0.0.0.0:26676
+        rpc:
+            laddr: 0.0.0.0:26677
+            pprof_laddr: 0.0.0.0:6080

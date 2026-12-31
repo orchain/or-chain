@@ -1,0 +1,30 @@
+syntax = "proto3";
+package orchain.registry.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "orchain/registry/v1/params.proto";
+import "orchain/registry/v1/types.proto";
+
+option go_package = "orchain/x/registry/types";
+
+// GenesisState 定义 registry 模块 genesis 状态。
+message GenesisState {
+  // params 定义模块全部参数。
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+
+  // agents 是链 genesis 加载的初始 Agent 记录。
+  repeated Agent agents = 2 [(gogoproto.nullable) = false];
+
+  // workflows 是链 genesis 加载的初始 Workflow 记录。
+  repeated Workflow workflows = 3 [(gogoproto.nullable) = false];
+
+  // next_agent_id 是下一个 Agent 自增 ID。
+  uint64 next_agent_id = 4;
+
+  // next_workflow_id 是下一个 Workflow 自增 ID。
+  uint64 next_workflow_id = 5;
+}

@@ -1,0 +1,28 @@
+syntax = "proto3";
+package orchain.resource.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "orchain/x/resource/types";
+
+// Params 定义模块参数。
+message Params {
+  option (amino.name) = "orchain/x/resource/Params";
+  option (gogoproto.equal) = true;
+
+  // v4 的租期只允许按月或按年选择；旧编号和名称永久保留，防止 wire 字段被误复用。
+  reserved 1;
+  reserved "min_lease_duration_blocks";
+
+  uint64 max_resource_name_length = 2;
+  uint64 max_region_length = 3;
+  // default_resource_operator 是唯一官方资源卖方兼 Lease 履约执行器地址。
+  string default_resource_operator = 4;
+  // activation_timeout_seconds 是 created Lease 等待 operator 开通的最长共识秒数。
+  uint64 activation_timeout_seconds = 5;
+  // max_month_period_count 是单笔包月 Lease 允许购买的最大周期数。
+  uint32 max_month_period_count = 6;
+  // max_year_period_count 是单笔包年 Lease 允许购买的最大周期数。
+  uint32 max_year_period_count = 7;
+}

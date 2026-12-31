@@ -1,0 +1,23 @@
+syntax = "proto3";
+package orchain.ortokenomics.v1;
+
+import "cosmos_proto/cosmos.proto";
+
+option go_package = "orchain/x/ortokenomics/types";
+
+// RewardState 保存逐区块发行游标和当前发行年度额度使用情况。
+message RewardState {
+  int64 last_reward_time_unix_nano = 1;
+  int64 current_year_start_unix = 2;
+  string year_start_supply_uor = 3;
+  string minted_this_year_uor = 4;
+  string remainder = 5;
+  uint64 parameter_version = 6;
+}
+
+// ScheduledExit 保存 Validator Owner 指定的未来退出高度。
+message ScheduledExit {
+  string owner = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string validator_address = 2 [(cosmos_proto.scalar) = "cosmos.ValidatorAddressString"];
+  int64 exit_height = 3;
+}

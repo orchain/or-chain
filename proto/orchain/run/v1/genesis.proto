@@ -1,0 +1,36 @@
+syntax = "proto3";
+package orchain.run.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "orchain/run/v1/params.proto";
+import "orchain/run/v1/types.proto";
+
+option go_package = "orchain/x/run/types";
+
+// GenesisState 定义 run 模块 genesis 状态。
+message GenesisState {
+  // params 定义模块全部参数。
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+
+  // runs 是初始 Run 记录。
+  repeated Run runs = 2 [(gogoproto.nullable) = false];
+
+  // next_run_id 是下一个 Run 自增 ID。
+  uint64 next_run_id = 3;
+
+  // authorizations 是全部历史 Run 消费授权。
+  repeated RunSpendAuthorization authorizations = 4 [(gogoproto.nullable) = false];
+
+  // current_authorizations 是每个 owner 的当前授权指针。
+  repeated CurrentRunAuthorization current_authorizations = 5 [(gogoproto.nullable) = false];
+
+  // run_usage_charges 是全部已确认消费流水。
+  repeated RunUsageCharge run_usage_charges = 6 [(gogoproto.nullable) = false];
+
+  // next_authorization_id 是下一个授权自增 ID。
+  uint64 next_authorization_id = 7;
+}

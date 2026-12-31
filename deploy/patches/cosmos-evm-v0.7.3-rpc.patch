@@ -1,0 +1,71 @@
+--- a/rpc/backend/call_tx.go
++++ b/rpc/backend/call_tx.go
+@@ -279,9 +279,8 @@ func (b *Backend) SetTxDefaults(ctx context.Context, args evmtypes.TransactionAr
+ 			Nonce:                args.Nonce,
+ 		}
+ 
+-		blockNr := rpctypes.NewBlockNumber(big.NewInt(0))
+-		blockNrOrHash := rpctypes.BlockNumberOrHash{BlockNumber: &blockNr}
+-		estimated, err := b.EstimateGas(ctx, callArgs, &blockNrOrHash, nil)
++		// 沿用 eth_estimateGas 的 pending 默认状态，创世后部署的合约才能参与估算。
++		estimated, err := b.EstimateGas(ctx, callArgs, nil, nil)
+ 		if err != nil {
+ 			return args, err
+ 		}
+--- a/rpc/backend/comet_to_eth.go
++++ b/rpc/backend/comet_to_eth.go
+@@ -75,6 +75,16 @@ func (b *Backend) BlockNumberFromComet(ctx context.Context, blockNrOrHash rpctypes.BlockNumberOrHash) (result rpctypes.BlockNumber, err error) {
+ 			return rpctypes.EthEarliestBlockNumber, err
+ 		}
+ 		return rpctypes.NewBlockNumber(blockNumber), nil
++	case blockNrOrHash.BlockNumber != nil && *blockNrOrHash.BlockNumber == rpctypes.EthEarliestBlockNumber:
++		// 沿用区块查询的最早留存高度，避免负数标签经 Int64 转成 0 后被 gRPC 当作最新状态。
++		height, err := b.getHeightByBlockNum(ctx, rpctypes.EthEarliestBlockNumber)
++		if err != nil {
++			return rpctypes.EthEarliestBlockNumber, err
++		}
++		if height <= 0 {
++			return rpctypes.EthEarliestBlockNumber, fmt.Errorf("earliest block height unavailable")
++		}
++		return rpctypes.BlockNumber(height), nil
+ 	case blockNrOrHash.BlockNumber != nil:
+ 		return *blockNrOrHash.BlockNumber, nil
+ 	default:
+--- a/rpc/types/block.go
++++ b/rpc/types/block.go
+@@ -169,7 +169,8 @@ func (bnh *BlockNumberOrHash) decodeFromString(input string) error {
+ 	case BlockParamEarliest:
+ 		bn := EthEarliestBlockNumber
+ 		bnh.BlockNumber = &bn
+-	case BlockParamLatest, BlockParamFinalized:
++	case BlockParamLatest, BlockParamFinalized, BlockParamSafe:
++		// 与 BlockNumber.UnmarshalJSON 一致，CometBFT 的 safe 对应节点已提交的最新状态。
+ 		bn := EthLatestBlockNumber
+ 		bnh.BlockNumber = &bn
+ 	case BlockParamPending:
+--- a/rpc/namespaces/ethereum/web3/api.go
++++ b/rpc/namespaces/ethereum/web3/api.go
+@@ -21,6 +21,8 @@
+ }
+ 
+ // Sha3 returns the keccak-256 hash of the passed-in input.
+-func (a *PublicAPI) Sha3(input string) hexutil.Bytes {
+-	return crypto.Keccak256(hexutil.Bytes(input))
++// hexutil.Bytes 由 JSON-RPC 在边界解码 DATA，并拒绝缺少 0x、奇数长度及非法 hex。
++// 不能把字符串强转为 []byte，否则会对文本“0x”而不是空字节求哈希。
++func (a *PublicAPI) Sha3(input hexutil.Bytes) hexutil.Bytes {
++	return crypto.Keccak256(input)
+ }
+--- a/x/vm/keeper/state_transition.go
++++ b/x/vm/keeper/state_transition.go
+@@ -442,7 +442,9 @@
+ 		}
+ 		defer func() {
+ 			if vmCfg.Tracer.OnTxEnd != nil {
+-				vmCfg.Tracer.OnTxEnd(&ethtypes.Receipt{GasUsed: msg.GasLimit - leftoverGas}, vmErr)
++				// OnTxEnd 的 error 只表示交易校验/应用失败；EVM 回滚已由 OnExit 记录。
++				// 误传 vmErr 会让 geth 跳过回执耗气，校验失败时也可能因空调用栈触发 panic。
++				vmCfg.Tracer.OnTxEnd(&ethtypes.Receipt{GasUsed: msg.GasLimit - leftoverGas}, err)
+ 			}
+ 		}()
+ 	}

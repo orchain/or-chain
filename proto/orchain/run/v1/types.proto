@@ -1,0 +1,191 @@
+syntax = "proto3";
+package orchain.run.v1;
+
+import "cosmos_proto/cosmos.proto";
+import "cosmos/base/v1beta1/coin.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "orchain/x/run/types";
+
+// Run 是 AgentRun / WorkflowRun 的统一链上主记录。
+message Run {
+  reserved 7, 8, 16, 25;
+  reserved "cost_uor", "refunded_uor", "actual_cost_uor", "settled_uor";
+
+  // run_id 是运行记录自增主键。
+  uint64 run_id = 1;
+
+  // creator 是发起运行的用户地址。
+  string creator = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // run_type 区分 agent 或 workflow。
+  string run_type = 3;
+
+  // target_id 是 Agent 或 Workflow 的目标对象 ID。
+  uint64 target_id = 4;
+
+  // input_hash 是输入内容摘要。
+  string input_hash = 5;
+
+  // input_uri 是输入内容链下引用。
+  string input_uri = 6;
+
+  // status 是运行状态。
+  string status = 9;
+
+  // 字段 10 曾用于不可验证的 progress_percent；永久保留编号和名称，禁止未来误解码旧状态。
+  reserved 10;
+  reserved "progress_percent";
+
+  // result_uri 是执行结果链下引用。
+  string result_uri = 11;
+
+  // result_hash 是执行结果摘要。
+  string result_hash = 12;
+
+  // operator 是最近一次回写状态或结果的平台执行器账号。
+  string operator = 13 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // created_at 是创建时的链上 Unix 秒时间。
+  int64 created_at = 14;
+
+  // updated_at 是最近更新时间的链上 Unix 秒时间。
+  int64 updated_at = 15;
+
+  // input_tokens 是链上已确认的累计文本模型输入 token 数。
+  uint64 input_tokens = 17;
+
+  // output_tokens 是链上已确认的累计文本模型输出 token 数。
+  uint64 output_tokens = 18;
+
+  // billing_mode 是创建 Run 时从 Agent 快照下来的计费模式，避免 Agent 后续改价影响已创建 Run。
+  string billing_mode = 19;
+
+  // base_uor 是 token 计费模式的创建时基础 OR 费用快照。
+  cosmos.base.v1beta1.Coin base_uor = 20 [(gogoproto.nullable) = false];
+
+  // input_token_rate_uor 是创建时 input token 阶梯 OR 单价快照。
+  cosmos.base.v1beta1.Coin input_token_rate_uor = 21 [(gogoproto.nullable) = false];
+
+  // output_token_rate_uor 是创建时 output token 阶梯 OR 单价快照。
+  cosmos.base.v1beta1.Coin output_token_rate_uor = 22 [(gogoproto.nullable) = false];
+
+  // token_rate_unit 是创建时每个 token 计费阶梯的 token 数快照。
+  uint64 token_rate_unit = 23;
+
+  // payee 是创建 Run 时锁定的 Agent 或 Workflow owner 收款地址快照。
+  string payee = 24 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // created_height 是创建 Run 时的链上区块高度，仅用于审计和排障，不参与超时判断。
+  int64 created_height = 26;
+
+  // authorization_id 是创建 Run 时绑定的全局消费授权编号；后续不得改绑新授权。
+  uint64 authorization_id = 27;
+
+  // charged_uor 是本 Run 已从用户钱包实际扣除并支付给 payee 的累计 OR。
+  cosmos.base.v1beta1.Coin charged_uor = 28 [(gogoproto.nullable) = false];
+
+  // price_uor 是 fixed Agent / Workflow 在创建 Run 时锁定的固定价格快照。
+  cosmos.base.v1beta1.Coin price_uor = 29 [(gogoproto.nullable) = false];
+
+  // last_usage_sequence 是最后一笔已确认消费流水的严格递增序号。
+  uint64 last_usage_sequence = 30;
+
+  // expires_at 是 Run 创建时一次性计算并固化的绝对过期时间（Unix 秒）。
+  //
+  // 后续即使治理修改默认超时参数，已经创建的 Run 也不会被追溯改变。
+  int64 expires_at = 31;
+}
+
+// RunSpendAuthorization 是一个用户供全部 AgentRun / WorkflowRun 共用的消费授权生命周期。
+message RunSpendAuthorization {
+  // authorization_id 是不可复用的授权自增编号。
+  uint64 authorization_id = 1;
+
+  // owner 是授权所有者，也是管理授权和创建 Run 的用户。
+  string owner = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // spend_limit_uor 是授权生命周期内允许累计消费的 OR 上限。
+  cosmos.base.v1beta1.Coin spend_limit_uor = 3 [(gogoproto.nullable) = false];
+
+  // spent_uor 是该授权全部 Run 已经成功扣除的累计 OR。
+  cosmos.base.v1beta1.Coin spent_uor = 4 [(gogoproto.nullable) = false];
+
+  // created_at 是授权创建时的链上 Unix 秒时间。
+  int64 created_at = 5;
+
+  // updated_at 是授权最近修改时的链上 Unix 秒时间。
+  int64 updated_at = 6;
+
+  // expires_at 是授权失效的 Unix 秒时间，到点后状态动态变为 expired。
+  int64 expires_at = 7;
+
+  // revoked_at 为 0 表示未撤销，非零表示用户永久撤销的链上 Unix 秒时间。
+  int64 revoked_at = 8;
+
+  // allow_platform_run_creation 表示当前 DefaultRunOperator 是否可为 owner 代建 Agent Run。
+  bool allow_platform_run_creation = 9;
+}
+
+// CurrentRunAuthorization 保存一个 owner 当前授权的确定性指针。
+message CurrentRunAuthorization {
+  // owner 是当前授权所属用户。
+  string owner = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // authorization_id 是 owner 当前授权编号。
+  uint64 authorization_id = 2;
+}
+
+// RunUsageCharge 是一笔已原子完成 Bank 转账和累计更新的消费审计记录。
+message RunUsageCharge {
+  // authorization_id 标识被消费的授权生命周期。
+  uint64 authorization_id = 1;
+
+  // run_id 标识产生本次消费的 Run。
+  uint64 run_id = 2;
+
+  // usage_sequence 是 Run 内严格递增且唯一的消费序号。
+  uint64 usage_sequence = 3;
+
+  // charged_uor 是本次新增扣除并支付给 payee 的 OR。
+  cosmos.base.v1beta1.Coin charged_uor = 4 [(gogoproto.nullable) = false];
+
+  // run_charged_uor 是本次交易后的 Run 累计消费。
+  cosmos.base.v1beta1.Coin run_charged_uor = 5 [(gogoproto.nullable) = false];
+
+  // authorization_spent_uor 是本次交易后的授权累计消费。
+  cosmos.base.v1beta1.Coin authorization_spent_uor = 6 [(gogoproto.nullable) = false];
+
+  // cumulative_input_tokens 是本次交易确认后的 Run 累计输入 token。
+  uint64 cumulative_input_tokens = 7;
+
+  // cumulative_output_tokens 是本次交易确认后的 Run 累计输出 token。
+  uint64 cumulative_output_tokens = 8;
+
+  // result_hash 是本次链下结果承诺，不保存结果正文。
+  string result_hash = 9;
+
+  // charged_at 是扣费确认时的链上 Unix 秒时间。
+  int64 charged_at = 10;
+}
+
+// RunAuthorizationView 是查询时动态组合授权、状态和钱包可用余额的视图。
+message RunAuthorizationView {
+  // authorization 是持久化授权主记录。
+  RunSpendAuthorization authorization = 1 [(gogoproto.nullable) = false];
+
+  // status 按 revoked、expired、exhausted、active 优先级动态计算。
+  string status = 2;
+
+  // remaining_uor 等于 spend_limit_uor 减 spent_uor，不重复落库。
+  cosmos.base.v1beta1.Coin remaining_uor = 3 [(gogoproto.nullable) = false];
+
+  // wallet_spendable_uor 是查询时 owner 在 x/bank 的可消费 OR。
+  cosmos.base.v1beta1.Coin wallet_spendable_uor = 4 [(gogoproto.nullable) = false];
+
+  // usable_uor 是 remaining_uor 与 wallet_spendable_uor 的较小值。
+  cosmos.base.v1beta1.Coin usable_uor = 5 [(gogoproto.nullable) = false];
+
+  // is_current 表示该历史授权是否仍是 owner 的当前授权指针。
+  bool is_current = 6;
+}

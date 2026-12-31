@@ -1,0 +1,127 @@
+syntax = "proto3";
+package orchain.resource.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/query/v1beta1/pagination.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "orchain/resource/v1/params.proto";
+import "orchain/resource/v1/types.proto";
+
+option go_package = "orchain/x/resource/types";
+
+// Query 定义模块 gRPC 查询服务。
+service Query {
+  // Parameters 查询模块参数。
+  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/origins/resource/v1/params";
+  }
+
+  // Resource 按 ID 查询一个资源。
+  rpc Resource(QueryResourceRequest) returns (QueryResourceResponse) {
+    option (google.api.http).get = "/origins/resource/v1/resources/{resource_id}";
+  }
+
+  // Resources 分页查询资源挂牌。
+  rpc Resources(QueryResourcesRequest) returns (QueryResourcesResponse) {
+    option (google.api.http).get = "/origins/resource/v1/resources";
+  }
+
+  // Lease 按 ID 查询一个租赁。
+  rpc Lease(QueryLeaseRequest) returns (QueryLeaseResponse) {
+    option (google.api.http).get = "/origins/resource/v1/leases/{lease_id}";
+  }
+
+  // Leases 分页查询租赁记录。
+  rpc Leases(QueryLeasesRequest) returns (QueryLeasesResponse) {
+    option (google.api.http).get = "/origins/resource/v1/leases";
+  }
+}
+
+// QueryParamsRequest 是 Query/Params RPC 方法的请求类型。
+message QueryParamsRequest {}
+
+// QueryParamsResponse 是 Query/Params RPC 方法的响应类型。
+message QueryParamsResponse {
+  // params 保存当前模块的全部参数。
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryResourceRequest 按 ID 请求一个 ResourceListing。
+message QueryResourceRequest {
+  // resource_id 是资源主键。
+  uint64 resource_id = 1;
+}
+
+// QueryResourceResponse 返回一个 ResourceListing。
+message QueryResourceResponse {
+  // resource 是请求的资源。
+  ResourceListing resource = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryResourcesRequest 分页请求 ResourceListing。
+message QueryResourcesRequest {
+  // pagination 定义请求可选分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+
+  // status 按资源状态精确筛选；空字符串表示不筛选。
+  string status = 2;
+
+  // region 按资源地域精确筛选；空字符串表示不筛选。
+  string region = 3;
+
+  // owner 按资源所有者地址筛选；空字符串表示不筛选。
+  string owner = 4 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+// QueryResourcesResponse 返回 ResourceListing 和分页元数据。
+message QueryResourcesResponse {
+  // resources 是分页后的资源记录。
+  repeated ResourceListing resources = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryLeaseRequest 按 ID 请求一个 LeaseRecord。
+message QueryLeaseRequest {
+  // lease_id 是租赁主键。
+  uint64 lease_id = 1;
+}
+
+// QueryLeaseResponse 返回一个 LeaseRecord。
+message QueryLeaseResponse {
+  // lease 是请求的租赁。
+  LeaseRecord lease = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryLeasesRequest 分页请求 LeaseRecord。
+message QueryLeasesRequest {
+  // pagination 定义请求可选分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+
+  // status 按租赁状态精确筛选；空字符串表示不筛选。
+  string status = 2;
+
+  // resource_id 按关联资源主键筛选；0 表示不筛选。
+  uint64 resource_id = 3;
+
+  // owner 按关联资源所有者地址筛选；空字符串表示不筛选。
+  string owner = 4 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // lessee 按租赁方地址筛选；空字符串表示不筛选。
+  string lessee = 5 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+// QueryLeasesResponse 返回 LeaseRecord 和分页元数据。
+message QueryLeasesResponse {
+  // leases 是分页后的租赁记录。
+  repeated LeaseRecord leases = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}

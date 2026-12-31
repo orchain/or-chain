@@ -1,0 +1,132 @@
+syntax = "proto3";
+package orchain.ortokenomics.v1;
+
+import "amino/amino.proto";
+import "cosmos/msg/v1/msg.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+import "orchain/ortokenomics/v1/params.proto";
+
+option go_package = "orchain/x/ortokenomics/types";
+
+// Msg 定义经济参数、管理员和预约退出交易。
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  // UpdateParams 更新 Tokenomics 和对应 Staking 参数。
+  rpc UpdateParams(MsgUpdateParams) returns (MsgUpdateParamsResponse);
+  // SetRewardPaused 暂停或恢复新增发行。
+  rpc SetRewardPaused(MsgSetRewardPaused) returns (MsgSetRewardPausedResponse);
+  // ProposeAdmin 提名新管理员。
+  rpc ProposeAdmin(MsgProposeAdmin) returns (MsgProposeAdminResponse);
+  // AcceptAdmin 由待接任地址接受管理权。
+  rpc AcceptAdmin(MsgAcceptAdmin) returns (MsgAcceptAdminResponse);
+  // ScheduleExit 预约 Validator 退出高度。
+  rpc ScheduleExit(MsgScheduleExit) returns (MsgScheduleExitResponse);
+  // CancelScheduledExit 取消尚未执行的预约退出。
+  rpc CancelScheduledExit(MsgCancelScheduledExit) returns (MsgCancelScheduledExitResponse);
+  // UpdateSlashingParams 更新标准 Slashing 参数。
+  rpc UpdateSlashingParams(MsgUpdateSlashingParams) returns (MsgUpdateSlashingParamsResponse);
+  // ScheduleUpgrade 安排软件升级。
+  rpc ScheduleUpgrade(MsgScheduleUpgrade) returns (MsgScheduleUpgradeResponse);
+  // CancelUpgrade 取消软件升级计划。
+  rpc CancelUpgrade(MsgCancelUpgrade) returns (MsgCancelUpgradeResponse);
+}
+
+// MsgUpdateParams 携带完整的新 Tokenomics 参数。
+message MsgUpdateParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "orchain/x/ortokenomics/MsgUpdateParams";
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  Params params = 2 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+// MsgUpdateParamsResponse 表示参数更新成功。
+message MsgUpdateParamsResponse {}
+
+// MsgSetRewardPaused 设置奖励暂停状态。
+message MsgSetRewardPaused {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "orchain/x/ortokenomics/MsgSetRewardPaused";
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  bool paused = 2;
+}
+// MsgSetRewardPausedResponse 表示暂停状态更新成功。
+message MsgSetRewardPausedResponse {}
+
+// MsgProposeAdmin 提名待接任管理员。
+message MsgProposeAdmin {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "orchain/x/ortokenomics/MsgProposeAdmin";
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string pending_admin = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+// MsgProposeAdminResponse 表示提名成功。
+message MsgProposeAdminResponse {}
+
+// MsgAcceptAdmin 接受管理员提名。
+message MsgAcceptAdmin {
+  option (cosmos.msg.v1.signer) = "pending_admin";
+  option (amino.name) = "orchain/x/ortokenomics/MsgAcceptAdmin";
+  string pending_admin = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+// MsgAcceptAdminResponse 表示换权完成。
+message MsgAcceptAdminResponse {}
+
+// MsgScheduleExit 创建 Validator 预约退出记录。
+message MsgScheduleExit {
+  option (cosmos.msg.v1.signer) = "owner";
+  option (amino.name) = "orchain/x/ortokenomics/MsgScheduleExit";
+  string owner = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string validator_address = 2 [(cosmos_proto.scalar) = "cosmos.ValidatorAddressString"];
+  int64 exit_height = 3;
+}
+// MsgScheduleExitResponse 表示预约成功。
+message MsgScheduleExitResponse {}
+
+// MsgCancelScheduledExit 取消 Validator 预约退出。
+message MsgCancelScheduledExit {
+  option (cosmos.msg.v1.signer) = "owner";
+  option (amino.name) = "orchain/x/ortokenomics/MsgCancelScheduledExit";
+  string owner = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string validator_address = 2 [(cosmos_proto.scalar) = "cosmos.ValidatorAddressString"];
+}
+// MsgCancelScheduledExitResponse 表示取消成功。
+message MsgCancelScheduledExitResponse {}
+
+// MsgUpdateSlashingParams 由 Admin 更新离线、Jail 和双签处罚参数。
+message MsgUpdateSlashingParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "orchain/x/ortokenomics/MsgUpdateSlashingParams";
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  int64 signed_blocks_window = 2;
+  string min_signed_per_window = 3;
+  uint64 downtime_jail_seconds = 4;
+  string slash_fraction_double_sign = 5;
+  string slash_fraction_downtime = 6;
+}
+// MsgUpdateSlashingParamsResponse 表示处罚参数更新成功。
+message MsgUpdateSlashingParamsResponse {}
+
+// MsgScheduleUpgrade 让 Admin 安排标准 x/upgrade 软件升级高度。
+message MsgScheduleUpgrade {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "orchain/x/ortokenomics/MsgScheduleUpgrade";
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string name = 2;
+  int64 height = 3;
+  string info = 4;
+}
+// MsgScheduleUpgradeResponse 表示升级计划已写入。
+message MsgScheduleUpgradeResponse {}
+
+// MsgCancelUpgrade 让 Admin 取消尚未执行的软件升级计划。
+message MsgCancelUpgrade {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "orchain/x/ortokenomics/MsgCancelUpgrade";
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+// MsgCancelUpgradeResponse 表示升级计划已清除。
+message MsgCancelUpgradeResponse {}

@@ -1,0 +1,151 @@
+syntax = "proto3";
+package orchain.registry.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/query/v1beta1/pagination.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "orchain/registry/v1/params.proto";
+import "orchain/registry/v1/types.proto";
+
+option go_package = "orchain/x/registry/types";
+
+// Query 定义模块 gRPC 查询服务。
+service Query {
+  // Parameters 查询模块参数。
+  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/origins/registry/v1/params";
+  }
+
+  // Agent 按 ID 查询单个 Agent。
+  rpc Agent(QueryAgentRequest) returns (QueryAgentResponse) {
+    option (google.api.http).get = "/origins/registry/v1/agents/{agent_id}";
+  }
+
+  // Agents 分页查询全部 Agent 记录。
+  rpc Agents(QueryAgentsRequest) returns (QueryAgentsResponse) {
+    option (google.api.http).get = "/origins/registry/v1/agents";
+  }
+
+  // AgentsByOwner 查询某个地址拥有的 Agent 记录。
+  rpc AgentsByOwner(QueryAgentsByOwnerRequest) returns (QueryAgentsByOwnerResponse) {
+    option (google.api.http).get = "/origins/registry/v1/owners/{owner}/agents";
+  }
+
+  // Workflow 按 ID 查询单个 Workflow。
+  rpc Workflow(QueryWorkflowRequest) returns (QueryWorkflowResponse) {
+    option (google.api.http).get = "/origins/registry/v1/workflows/{workflow_id}";
+  }
+
+  // Workflows 分页查询全部 Workflow 记录。
+  rpc Workflows(QueryWorkflowsRequest) returns (QueryWorkflowsResponse) {
+    option (google.api.http).get = "/origins/registry/v1/workflows";
+  }
+
+  // WorkflowsByOwner 查询某个地址拥有的 Workflow 记录。
+  rpc WorkflowsByOwner(QueryWorkflowsByOwnerRequest) returns (QueryWorkflowsByOwnerResponse) {
+    option (google.api.http).get = "/origins/registry/v1/owners/{owner}/workflows";
+  }
+}
+
+// QueryParamsRequest 是 Query/Params RPC 方法的请求类型。
+message QueryParamsRequest {}
+
+// QueryParamsResponse 是 Query/Params RPC 方法的响应类型。
+message QueryParamsResponse {
+  // params 保存当前模块的全部参数。
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryAgentRequest 按 ID 请求一个 Agent。
+message QueryAgentRequest {
+  // agent_id 是 Agent 主键。
+  uint64 agent_id = 1;
+}
+
+// QueryAgentResponse 返回一个 Agent。
+message QueryAgentResponse {
+  // agent 是请求的 Agent 记录。
+  Agent agent = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryAgentsRequest 分页请求 Agent 记录。
+message QueryAgentsRequest {
+  // pagination 定义请求可选分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+// QueryAgentsResponse 返回 Agent 记录和分页元数据。
+message QueryAgentsResponse {
+  // agents 是分页后的 Agent 记录。
+  repeated Agent agents = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryAgentsByOwnerRequest 请求某个地址拥有的 Agent 记录。
+message QueryAgentsByOwnerRequest {
+  // owner 是返回 Agent 的所有者账户地址。
+  string owner = 1;
+
+  // pagination 定义请求可选分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 2;
+}
+
+// QueryAgentsByOwnerResponse 返回某个地址拥有的 Agent 记录。
+message QueryAgentsByOwnerResponse {
+  // agents 是按 owner 过滤后的 Agent 记录。
+  repeated Agent agents = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryWorkflowRequest 按 ID 请求一个 Workflow。
+message QueryWorkflowRequest {
+  // workflow_id 是 Workflow 主键。
+  uint64 workflow_id = 1;
+}
+
+// QueryWorkflowResponse 返回一个 Workflow。
+message QueryWorkflowResponse {
+  // workflow 是请求的 Workflow 记录。
+  Workflow workflow = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryWorkflowsRequest 分页请求 Workflow 记录。
+message QueryWorkflowsRequest {
+  // pagination 定义请求可选分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+// QueryWorkflowsResponse 返回 Workflow 记录和分页元数据。
+message QueryWorkflowsResponse {
+  // workflows 是分页后的 Workflow 记录。
+  repeated Workflow workflows = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryWorkflowsByOwnerRequest 请求某个地址拥有的 Workflow 记录。
+message QueryWorkflowsByOwnerRequest {
+  // owner 是返回 Workflow 的所有者账户地址。
+  string owner = 1;
+
+  // pagination 定义请求可选分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 2;
+}
+
+// QueryWorkflowsByOwnerResponse 返回某个地址拥有的 Workflow 记录。
+message QueryWorkflowsByOwnerResponse {
+  // workflows 是按 owner 过滤后的 Workflow 记录。
+  repeated Workflow workflows = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}

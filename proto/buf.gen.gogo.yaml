@@ -1,0 +1,24 @@
+# 该文件由 Ignite 自动生成。可以编辑文件内容，
+# 但不要修改文件名或路径。
+#
+# 文件名：buf.gen.gogo.yaml
+#
+version: v2
+plugins:
+  - local: ["go", "tool", "github.com/cosmos/gogoproto/protoc-gen-gocosmos"]
+    out: .
+    opt:
+      - plugins=grpc
+      - Mgoogle/protobuf/any.proto=github.com/cosmos/gogoproto/types/any
+      - Mcosmos/orm/v1/orm.proto=cosmossdk.io/orm
+      - Mcosmos/app/v1alpha1/module.proto=cosmossdk.io/api/cosmos/app/v1alpha1
+  - local:
+      [
+        "go",
+        "tool",
+        "github.com/grpc-ecosystem/grpc-gateway/protoc-gen-grpc-gateway",
+      ]
+    out: .
+    opt:
+      - logtostderr=true
+      - allow_colon_final_segments=true

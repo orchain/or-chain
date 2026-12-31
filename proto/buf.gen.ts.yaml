@@ -1,0 +1,18 @@
+# 该文件由 Ignite 自动生成。可以编辑文件内容，
+# 但不要修改文件名或路径。
+#
+# 文件名：buf.gen.ts.yaml
+#
+version: v2
+managed:
+  enabled: true
+plugins:
+  - remote: buf.build/community/stephenh-ts-proto
+    out: .
+    opt:
+      - logtostderr=true
+      - allow_merge=true
+      - json_names_for_fields=false
+      - ts_proto_opt=snakeToCamel=true
+      - ts_proto_opt=esModuleInterop=true
+      - ts_proto_out=.

@@ -1,0 +1,268 @@
+syntax = "proto3";
+package orchain.run.v1;
+
+import "amino/amino.proto";
+import "cosmos/base/query/v1beta1/pagination.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "orchain/run/v1/params.proto";
+import "orchain/run/v1/types.proto";
+
+option go_package = "orchain/x/run/types";
+
+// Query 定义模块 gRPC 查询服务。
+service Query {
+  // Parameters 查询模块参数。
+  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/origins/run/v1/params";
+  }
+
+  // Run 按 ID 查询一个 Run。
+  rpc Run(QueryRunRequest) returns (QueryRunResponse) {
+    option (google.api.http).get = "/origins/run/v1/runs/{run_id}";
+  }
+
+  // RunsByCreator 查询某个地址创建的 Run。
+  rpc RunsByCreator(QueryRunsByCreatorRequest) returns (QueryRunsByCreatorResponse) {
+    option (google.api.http).get = "/origins/run/v1/creators/{creator}/runs";
+  }
+
+  // RunsByTarget 查询某个 Agent 或 Workflow 目标的 Run。
+  rpc RunsByTarget(QueryRunsByTargetRequest) returns (QueryRunsByTargetResponse) {
+    option (google.api.http).get = "/origins/run/v1/targets/{run_type}/{target_id}/runs";
+  }
+
+  // RecentRuns 查询最近创建的 Run。
+  rpc RecentRuns(QueryRecentRunsRequest) returns (QueryRecentRunsResponse) {
+    option (google.api.http).get = "/origins/run/v1/recent-runs";
+  }
+
+  // RunsByOperator 查询最近由某个 operator 更新的 Run。
+  rpc RunsByOperator(QueryRunsByOperatorRequest) returns (QueryRunsByOperatorResponse) {
+    option (google.api.http).get = "/origins/run/v1/operators/{operator}/runs";
+  }
+
+  // RunAuthorizationByOwner 查询一个用户的当前全局 Run 消费授权。
+  rpc RunAuthorizationByOwner(QueryRunAuthorizationByOwnerRequest) returns (QueryRunAuthorizationByOwnerResponse) {
+    option (google.api.http).get = "/origins/run/v1/owners/{owner}/authorization";
+  }
+
+  // RunAuthorizationByID 查询指定历史授权。
+  rpc RunAuthorizationByID(QueryRunAuthorizationByIDRequest) returns (QueryRunAuthorizationByIDResponse) {
+    option (google.api.http).get = "/origins/run/v1/authorizations/{authorization_id}";
+  }
+
+  // RunAuthorizationCharges 分页查询某次授权的消费流水。
+  rpc RunAuthorizationCharges(QueryRunAuthorizationChargesRequest) returns (QueryRunAuthorizationChargesResponse) {
+    option (google.api.http).get = "/origins/run/v1/authorizations/{authorization_id}/charges";
+  }
+
+  // RunCharges 分页查询某个 Run 的消费流水。
+  rpc RunCharges(QueryRunChargesRequest) returns (QueryRunChargesResponse) {
+    option (google.api.http).get = "/origins/run/v1/runs/{run_id}/charges";
+  }
+
+  // RunCharge 按复合主键查询一笔扣费流水，供 Operator 幂等恢复严格核对。
+  rpc RunCharge(QueryRunChargeRequest) returns (QueryRunChargeResponse) {
+    option (google.api.http).get = "/origins/run/v1/runs/{run_id}/charges/{usage_sequence}";
+  }
+
+  // RunAuthorizations 分页查询全部授权，供固定高度索引器原子重建读模型。
+  rpc RunAuthorizations(QueryRunAuthorizationsRequest) returns (QueryRunAuthorizationsResponse) {
+    option (google.api.http).get = "/origins/run/v1/authorizations";
+  }
+
+  // RunUsageCharges 分页查询全部消费流水，供固定高度索引器原子重建读模型。
+  rpc RunUsageCharges(QueryRunUsageChargesRequest) returns (QueryRunUsageChargesResponse) {
+    option (google.api.http).get = "/origins/run/v1/charges";
+  }
+}
+
+// QueryParamsRequest 是 Query/Params RPC 方法的请求类型。
+message QueryParamsRequest {}
+
+// QueryParamsResponse 是 Query/Params RPC 方法的响应类型。
+message QueryParamsResponse {
+  // params 保存当前模块的全部参数。
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryRunRequest 按 ID 请求一个 Run。
+message QueryRunRequest {
+  // run_id 是 Run 主键。
+  uint64 run_id = 1;
+}
+
+// QueryRunResponse 返回一个 Run。
+message QueryRunResponse {
+  // run 是请求的 Run 记录。
+  Run run = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryRunsByCreatorRequest 请求某个地址创建的 Run。
+message QueryRunsByCreatorRequest {
+  // creator 是创建这些 Run 的用户地址。
+  string creator = 1;
+
+  // pagination 定义请求可选分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 2;
+}
+
+// QueryRunsByCreatorResponse 返回某个地址创建的 Run。
+message QueryRunsByCreatorResponse {
+  // runs 是过滤后的 Run 记录。
+  repeated Run runs = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryRunsByTargetRequest 请求某个 Agent 或 Workflow 目标的 Run。
+message QueryRunsByTargetRequest {
+  // run_type 是 agent 或 workflow。
+  string run_type = 1;
+
+  // target_id 是 Agent 或 Workflow ID。
+  uint64 target_id = 2;
+
+  // pagination 定义请求可选分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 3;
+}
+
+// QueryRunsByTargetResponse 返回某个 Agent 或 Workflow 目标的 Run。
+message QueryRunsByTargetResponse {
+  // runs 是过滤后的 Run 记录。
+  repeated Run runs = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryRecentRunsRequest 请求最近创建的 Run。
+message QueryRecentRunsRequest {
+  // pagination 定义请求可选分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+// QueryRecentRunsResponse 返回最近创建的 Run。
+message QueryRecentRunsResponse {
+  // runs 是最近 Run 记录，按最新优先排序。
+  repeated Run runs = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryRunsByOperatorRequest 请求最近由某个 operator 更新的 Run。
+message QueryRunsByOperatorRequest {
+  // operator 是最近更新这些 Run 的平台账户。
+  string operator = 1;
+
+  // pagination 定义请求可选分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 2;
+}
+
+// QueryRunsByOperatorResponse 返回最近由某个 operator 更新的 Run。
+message QueryRunsByOperatorResponse {
+  // runs 是过滤后的 Run 记录。
+  repeated Run runs = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryRunAuthorizationByOwnerRequest 按 owner 查询当前授权。
+message QueryRunAuthorizationByOwnerRequest {
+  // owner 可以是规范 Cosmos 地址；EVM 地址由上层适配后再查询。
+  string owner = 1;
+}
+
+// QueryRunAuthorizationByOwnerResponse 返回当前授权动态视图。
+message QueryRunAuthorizationByOwnerResponse {
+  // authorization_view 包含持久化授权、动态状态和钱包可用余额。
+  RunAuthorizationView authorization_view = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryRunAuthorizationByIDRequest 按不可复用编号查询历史授权。
+message QueryRunAuthorizationByIDRequest {
+  // authorization_id 是正授权编号。
+  uint64 authorization_id = 1;
+}
+
+// QueryRunAuthorizationByIDResponse 返回历史授权动态视图。
+message QueryRunAuthorizationByIDResponse {
+  // authorization_view 包含持久化授权、动态状态和钱包可用余额。
+  RunAuthorizationView authorization_view = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryRunAuthorizationChargesRequest 请求某个授权的消费流水。
+message QueryRunAuthorizationChargesRequest {
+  // authorization_id 是正授权编号。
+  uint64 authorization_id = 1;
+
+  // pagination 定义稳定分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 2;
+}
+
+// QueryRunAuthorizationChargesResponse 返回授权消费流水。
+message QueryRunAuthorizationChargesResponse {
+  // charges 按授权索引稳定分页。
+  repeated RunUsageCharge charges = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryRunChargesRequest 请求某个 Run 的消费流水。
+message QueryRunChargesRequest {
+  // run_id 是正 Run 编号。
+  uint64 run_id = 1;
+
+  // pagination 定义稳定分页参数。
+  cosmos.base.query.v1beta1.PageRequest pagination = 2;
+}
+
+// QueryRunChargesResponse 返回 Run 消费流水。
+message QueryRunChargesResponse {
+  // charges 按 usage_sequence 稳定分页。
+  repeated RunUsageCharge charges = 1 [(gogoproto.nullable) = false];
+
+  // pagination 描述响应分页信息。
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryRunChargeRequest 按 Run 和序号请求一笔扣费。
+message QueryRunChargeRequest {
+  uint64 run_id = 1;
+  uint64 usage_sequence = 2;
+}
+
+// QueryRunChargeResponse 返回唯一扣费流水。
+message QueryRunChargeResponse {
+  RunUsageCharge charge = 1 [(gogoproto.nullable) = false];
+}
+
+// QueryRunAuthorizationsRequest 请求全部授权的稳定分页。
+message QueryRunAuthorizationsRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+// QueryRunAuthorizationsResponse 返回授权动态视图。
+message QueryRunAuthorizationsResponse {
+  repeated RunAuthorizationView authorization_views = 1 [(gogoproto.nullable) = false];
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}
+
+// QueryRunUsageChargesRequest 请求全部扣费流水的稳定分页。
+message QueryRunUsageChargesRequest {
+  cosmos.base.query.v1beta1.PageRequest pagination = 1;
+}
+
+// QueryRunUsageChargesResponse 返回全部扣费流水。
+message QueryRunUsageChargesResponse {
+  repeated RunUsageCharge charges = 1 [(gogoproto.nullable) = false];
+  cosmos.base.query.v1beta1.PageResponse pagination = 2;
+}

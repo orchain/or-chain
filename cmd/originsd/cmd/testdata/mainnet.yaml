@@ -1,0 +1,98 @@
+# 创世命令测试样例。钱包地址由测试生成，节点和网络地址使用本地默认值。
+network:
+  name: "Origins Network Mainnet"
+  cosmos_chain_id: "origins-1"
+  evm_chain_id: 786001
+
+wallets:
+  treasury: ""
+  bootstrap: ""
+  tokenomics_admin: ""
+  run_operator: ""
+  resource_operator: ""
+  resource_payout: ""
+
+genesis_funds:
+  total_or: "80000000000"
+  treasury_or: "79900000000"
+  startup_budget_or: "100000000"
+  operator_gas_each_or: "10000"
+
+validators:
+  - name: "origins-validator-01"
+    wallet_address: ""
+    consensus_pubkey: ""
+    node_id: ""
+    self_bond_or: "10240000"
+    commission_percent: 30
+    accepts_public_delegation: true
+
+chain_parameters:
+
+  community_tax_percent: 0
+  minimum_gas_price: "1000000000uor"
+  commit_wait_ms: 500
+  block_max_gas: 50000000
+  block_max_bytes: 22020096
+
+  sdk_mint_inflation_enabled: false
+  security_rewards_enabled: true
+  reward_reference_seconds: 192
+  reward_stake_unit_or: "1024000"
+  base_reference_reward_or: "129.526892960497"
+  reward_multiplier: "1.0"
+  annual_mint_cap_percent: 8
+  gas_burn_percent: 80
+  gas_reward_pool_percent: 20
+  gas_reward_min_validator_stake_or: "102400000"
+
+  min_validator_self_bond_or: "1024000"
+  public_delegation_self_bond_or: "10240000"
+  min_external_delegation_or: "1"
+  unbonding_seconds: 86400
+  max_validators: 1000
+  commission_min_percent: 10
+  commission_max_percent: 30
+  commission_default_percent: 30
+  commission_update_interval_seconds: 604800
+  commission_max_change_percentage_points: 2
+
+  signed_blocks_window: 20000
+  min_signed_percent: 95
+  downtime_jail_seconds: 600
+  downtime_slash_percent: "0.01"
+  double_sign_slash_percent: "5"
+
+  registry_agent_name_max: 64
+  registry_agent_summary_max: 512
+  registry_workflow_name_max: 64
+  registry_workflow_summary_max: 512
+  registry_agent_type_max: 64
+  registry_cover_uri_max: 2048
+  registry_metadata_uri_max: 2048
+
+  run_input_uri_max: 512
+  run_result_uri_max: 512
+  run_timeout_seconds: 18000
+  resource_name_max: 64
+  resource_region_max: 32
+  resource_activation_timeout_seconds: 86400
+  resource_max_month_periods: 12
+  resource_max_year_periods: 3
+
+server:
+  validator_data_dir: "/opt/origins-mainnet/validator"
+  rpc_data_dir: "/opt/origins-mainnet/rpc"
+  internal_p2p_port: 26656
+  rpc_p2p_address: ""
+  local_rpc_enabled: true
+  validator_persistent_peers: ""
+  rpc_bind_address: "127.0.0.1"
+  comet_rpc_port: 26657
+  cosmos_rest_port: 1317
+  evm_http_port: 8545
+  evm_rpc_url: "http://127.0.0.1:8545"
+  evm_ws_enabled: true
+  evm_ws_port: 8546
+  grpc_enabled: false
+  backup_location: ""

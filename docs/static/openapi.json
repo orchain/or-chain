@@ -1,0 +1,2664 @@
+{
+  "id": "orchain",
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "swagger": "2.0",
+  "info": {
+    "contact": {
+      "name": "Origins"
+    },
+    "description": "Origins Chain REST API",
+    "title": "HTTP API Console",
+    "version": "version not set"
+  },
+  "paths": {
+    "/origins/ortokenomics/v1/admin": {
+      "get": {
+        "summary": "Admin 查询当前管理员和待接任管理员。",
+        "operationId": "Query_Admin",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.ortokenomics.v1.QueryAdminResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/ortokenomics/v1/params": {
+      "get": {
+        "summary": "Params 查询当前 Tokenomics 参数。",
+        "operationId": "Query_Params",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.ortokenomics.v1.QueryParamsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/ortokenomics/v1/reward_state": {
+      "get": {
+        "summary": "RewardState 查询当前发行年度和逐块奖励游标。",
+        "operationId": "Query_RewardState",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.ortokenomics.v1.QueryRewardStateResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/ortokenomics/v1/scheduled_exits/{validator_address}": {
+      "get": {
+        "summary": "ScheduledExit 查询指定 Validator 的预约退出记录。",
+        "operationId": "Query_ScheduledExit",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.ortokenomics.v1.QueryScheduledExitResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "validator_address",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/registry/v1/agents": {
+      "get": {
+        "summary": "Agents 分页查询全部 Agent 记录。",
+        "operationId": "Query_Agents",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.registry.v1.QueryAgentsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/registry/v1/agents/{agent_id}": {
+      "get": {
+        "summary": "Agent 按 ID 查询单个 Agent。",
+        "operationId": "Query_Agent",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.registry.v1.QueryAgentResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "agent_id",
+            "description": "agent_id 是 Agent 主键。",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/registry/v1/owners/{owner}/agents": {
+      "get": {
+        "summary": "AgentsByOwner 查询某个地址拥有的 Agent 记录。",
+        "operationId": "Query_AgentsByOwner",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.registry.v1.QueryAgentsByOwnerResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "owner",
+            "description": "owner 是返回 Agent 的所有者账户地址。",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/registry/v1/owners/{owner}/workflows": {
+      "get": {
+        "summary": "WorkflowsByOwner 查询某个地址拥有的 Workflow 记录。",
+        "operationId": "Query_WorkflowsByOwner",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.registry.v1.QueryWorkflowsByOwnerResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "owner",
+            "description": "owner 是返回 Workflow 的所有者账户地址。",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/registry/v1/params": {
+      "get": {
+        "summary": "Parameters 查询模块参数。",
+        "operationId": "Query_Params",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.registry.v1.QueryParamsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/registry/v1/workflows": {
+      "get": {
+        "summary": "Workflows 分页查询全部 Workflow 记录。",
+        "operationId": "Query_Workflows",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.registry.v1.QueryWorkflowsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/registry/v1/workflows/{workflow_id}": {
+      "get": {
+        "summary": "Workflow 按 ID 查询单个 Workflow。",
+        "operationId": "Query_Workflow",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.registry.v1.QueryWorkflowResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "workflow_id",
+            "description": "workflow_id 是 Workflow 主键。",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/resource/v1/leases": {
+      "get": {
+        "summary": "Leases 分页查询租赁记录。",
+        "operationId": "Query_Leases",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.resource.v1.QueryLeasesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "status",
+            "description": "status 按租赁状态精确筛选；空字符串表示不筛选。",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "resource_id",
+            "description": "resource_id 按关联资源主键筛选；0 表示不筛选。",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "owner",
+            "description": "owner 按关联资源所有者地址筛选；空字符串表示不筛选。",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "lessee",
+            "description": "lessee 按租赁方地址筛选；空字符串表示不筛选。",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/resource/v1/leases/{lease_id}": {
+      "get": {
+        "summary": "Lease 按 ID 查询一个租赁。",
+        "operationId": "Query_Lease",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.resource.v1.QueryLeaseResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "lease_id",
+            "description": "lease_id 是租赁主键。",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/resource/v1/params": {
+      "get": {
+        "summary": "Parameters 查询模块参数。",
+        "operationId": "Query_Params",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.resource.v1.QueryParamsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/resource/v1/resources": {
+      "get": {
+        "summary": "Resources 分页查询资源挂牌。",
+        "operationId": "Query_Resources",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.resource.v1.QueryResourcesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "status",
+            "description": "status 按资源状态精确筛选；空字符串表示不筛选。",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "region",
+            "description": "region 按资源地域精确筛选；空字符串表示不筛选。",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "name": "owner",
+            "description": "owner 按资源所有者地址筛选；空字符串表示不筛选。",
+            "in": "query",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/resource/v1/resources/{resource_id}": {
+      "get": {
+        "summary": "Resource 按 ID 查询一个资源。",
+        "operationId": "Query_Resource",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.resource.v1.QueryResourceResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "resource_id",
+            "description": "resource_id 是资源主键。",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/authorizations": {
+      "get": {
+        "summary": "RunAuthorizations 分页查询全部授权，供固定高度索引器原子重建读模型。",
+        "operationId": "Query_RunAuthorizations",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunAuthorizationsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/authorizations/{authorization_id}": {
+      "get": {
+        "summary": "RunAuthorizationByID 查询指定历史授权。",
+        "operationId": "Query_RunAuthorizationByID",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunAuthorizationByIDResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "authorization_id",
+            "description": "authorization_id 是正授权编号。",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/authorizations/{authorization_id}/charges": {
+      "get": {
+        "summary": "RunAuthorizationCharges 分页查询某次授权的消费流水。",
+        "operationId": "Query_RunAuthorizationCharges",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunAuthorizationChargesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "authorization_id",
+            "description": "authorization_id 是正授权编号。",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/charges": {
+      "get": {
+        "summary": "RunUsageCharges 分页查询全部消费流水，供固定高度索引器原子重建读模型。",
+        "operationId": "Query_RunUsageCharges",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunUsageChargesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/creators/{creator}/runs": {
+      "get": {
+        "summary": "RunsByCreator 查询某个地址创建的 Run。",
+        "operationId": "Query_RunsByCreator",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunsByCreatorResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "creator",
+            "description": "creator 是创建这些 Run 的用户地址。",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/operators/{operator}/runs": {
+      "get": {
+        "summary": "RunsByOperator 查询最近由某个 operator 更新的 Run。",
+        "operationId": "Query_RunsByOperator",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunsByOperatorResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "operator",
+            "description": "operator 是最近更新这些 Run 的平台账户。",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/owners/{owner}/authorization": {
+      "get": {
+        "summary": "RunAuthorizationByOwner 查询一个用户的当前全局 Run 消费授权。",
+        "operationId": "Query_RunAuthorizationByOwner",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunAuthorizationByOwnerResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "owner",
+            "description": "owner 可以是规范 Cosmos 地址；EVM 地址由上层适配后再查询。",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/params": {
+      "get": {
+        "summary": "Parameters 查询模块参数。",
+        "operationId": "Query_Params",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryParamsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/recent-runs": {
+      "get": {
+        "summary": "RecentRuns 查询最近创建的 Run。",
+        "operationId": "Query_RecentRuns",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRecentRunsResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/runs/{run_id}": {
+      "get": {
+        "summary": "Run 按 ID 查询一个 Run。",
+        "operationId": "Query_Run",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "run_id",
+            "description": "run_id 是 Run 主键。",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/runs/{run_id}/charges": {
+      "get": {
+        "summary": "RunCharges 分页查询某个 Run 的消费流水。",
+        "operationId": "Query_RunCharges",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunChargesResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "run_id",
+            "description": "run_id 是正 Run 编号。",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/runs/{run_id}/charges/{usage_sequence}": {
+      "get": {
+        "summary": "RunCharge 按复合主键查询一笔扣费流水，供 Operator 幂等恢复严格核对。",
+        "operationId": "Query_RunCharge",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunChargeResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "usage_sequence",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    },
+    "/origins/run/v1/targets/{run_type}/{target_id}/runs": {
+      "get": {
+        "summary": "RunsByTarget 查询某个 Agent 或 Workflow 目标的 Run。",
+        "operationId": "Query_RunsByTarget",
+        "responses": {
+          "200": {
+            "description": "A successful response.",
+            "schema": {
+              "$ref": "#/definitions/orchain.run.v1.QueryRunsByTargetResponse"
+            }
+          },
+          "default": {
+            "description": "An unexpected error response.",
+            "schema": {
+              "$ref": "#/definitions/google.rpc.Status"
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "run_type",
+            "description": "run_type 是 agent 或 workflow。",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "target_id",
+            "description": "target_id 是 Agent 或 Workflow ID。",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.key",
+            "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "byte"
+          },
+          {
+            "name": "pagination.offset",
+            "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.limit",
+            "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app.",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "format": "uint64"
+          },
+          {
+            "name": "pagination.count_total",
+            "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          },
+          {
+            "name": "pagination.reverse",
+            "description": "reverse is set to true if results are to be returned in the descending order.",
+            "in": "query",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "tags": [
+          "Query"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "cosmos.base.query.v1beta1.PageRequest": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "format": "byte",
+          "description": "key is a value returned in PageResponse.next_key to begin\nquerying the next page most efficiently. Only one of offset or key\nshould be set."
+        },
+        "offset": {
+          "type": "string",
+          "format": "uint64",
+          "description": "offset is a numeric offset that can be used when key is unavailable.\nIt is less efficient than using key. Only one of offset or key should\nbe set."
+        },
+        "limit": {
+          "type": "string",
+          "format": "uint64",
+          "description": "limit is the total number of results to be returned in the result page.\nIf left empty it will default to a value to be set by each app."
+        },
+        "count_total": {
+          "type": "boolean",
+          "description": "count_total is set to true  to indicate that the result set should include\na count of the total number of items available for pagination in UIs.\ncount_total is only respected when offset is used. It is ignored when key\nis set."
+        },
+        "reverse": {
+          "type": "boolean",
+          "description": "reverse is set to true if results are to be returned in the descending order."
+        }
+      },
+      "description": "message SomeRequest {\n         Foo some_parameter = 1;\n         PageRequest pagination = 2;\n }",
+      "title": "PageRequest is to be embedded in gRPC request messages for efficient\npagination. Ex:"
+    },
+    "cosmos.base.query.v1beta1.PageResponse": {
+      "type": "object",
+      "properties": {
+        "next_key": {
+          "type": "string",
+          "format": "byte",
+          "description": "next_key is the key to be passed to PageRequest.key to\nquery the next page most efficiently. It will be empty if\nthere are no more results."
+        },
+        "total": {
+          "type": "string",
+          "format": "uint64",
+          "title": "total is total number of results available if PageRequest.count_total\nwas set, its value is undefined otherwise"
+        }
+      },
+      "description": "PageResponse is to be embedded in gRPC response messages where the\ncorresponding request message has used PageRequest.\n\n message SomeResponse {\n         repeated Bar results = 1;\n         PageResponse page = 2;\n }"
+    },
+    "cosmos.base.v1beta1.Coin": {
+      "type": "object",
+      "properties": {
+        "denom": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "string"
+        }
+      },
+      "description": "Coin defines a token with a denomination and an amount.\n\nNOTE: The amount field is an Int which implements the custom method\nsignatures required by gogoproto."
+    },
+    "google.protobuf.Any": {
+      "type": "object",
+      "properties": {
+        "@type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {}
+    },
+    "google.rpc.Status": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "format": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/google.protobuf.Any"
+          }
+        }
+      }
+    },
+    "orchain.ortokenomics.v1.Params": {
+      "type": "object",
+      "properties": {
+        "mint_denom": {
+          "type": "string"
+        },
+        "reward_epoch_seconds": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "stake_unit_uor": {
+          "type": "string"
+        },
+        "base_epoch_reward_uor": {
+          "type": "string"
+        },
+        "reward_multiplier": {
+          "type": "string"
+        },
+        "annual_mint_cap": {
+          "type": "string"
+        },
+        "min_validator_self_bond_uor": {
+          "type": "string"
+        },
+        "public_delegation_threshold_uor": {
+          "type": "string"
+        },
+        "commission_min": {
+          "type": "string"
+        },
+        "commission_max": {
+          "type": "string"
+        },
+        "commission_default": {
+          "type": "string"
+        },
+        "commission_update_seconds": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "commission_max_change": {
+          "type": "string"
+        },
+        "unbonding_seconds": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "max_validators": {
+          "type": "integer",
+          "format": "int64"
+        },
+        "paused": {
+          "type": "boolean"
+        }
+      },
+      "title": "Params 保存所有会改变未来 OR 网络安全奖励或质押准入结果的链上参数。\n大整数和小数使用规范十进制字符串，避免浮点数进入共识路径。"
+    },
+    "orchain.ortokenomics.v1.QueryAdminResponse": {
+      "type": "object",
+      "properties": {
+        "admin": {
+          "type": "string"
+        },
+        "pending_admin": {
+          "type": "string"
+        }
+      },
+      "title": "QueryAdminResponse 返回当前和待接任管理员。"
+    },
+    "orchain.ortokenomics.v1.QueryParamsResponse": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "$ref": "#/definitions/orchain.ortokenomics.v1.Params"
+        }
+      },
+      "title": "QueryParamsResponse 返回当前参数。"
+    },
+    "orchain.ortokenomics.v1.QueryRewardStateResponse": {
+      "type": "object",
+      "properties": {
+        "reward_state": {
+          "$ref": "#/definitions/orchain.ortokenomics.v1.RewardState"
+        }
+      },
+      "title": "QueryRewardStateResponse 返回奖励状态。"
+    },
+    "orchain.ortokenomics.v1.QueryScheduledExitResponse": {
+      "type": "object",
+      "properties": {
+        "scheduled_exit": {
+          "$ref": "#/definitions/orchain.ortokenomics.v1.ScheduledExit"
+        }
+      },
+      "title": "QueryScheduledExitResponse 返回预约退出记录。"
+    },
+    "orchain.ortokenomics.v1.RewardState": {
+      "type": "object",
+      "properties": {
+        "last_reward_time_unix_nano": {
+          "type": "string",
+          "format": "int64"
+        },
+        "current_year_start_unix": {
+          "type": "string",
+          "format": "int64"
+        },
+        "year_start_supply_uor": {
+          "type": "string"
+        },
+        "minted_this_year_uor": {
+          "type": "string"
+        },
+        "remainder": {
+          "type": "string"
+        },
+        "parameter_version": {
+          "type": "string",
+          "format": "uint64"
+        }
+      },
+      "title": "RewardState 保存逐区块发行游标和当前发行年度额度使用情况。"
+    },
+    "orchain.ortokenomics.v1.ScheduledExit": {
+      "type": "object",
+      "properties": {
+        "owner": {
+          "type": "string"
+        },
+        "validator_address": {
+          "type": "string"
+        },
+        "exit_height": {
+          "type": "string",
+          "format": "int64"
+        }
+      },
+      "title": "ScheduledExit 保存 Validator Owner 指定的未来退出高度。"
+    },
+    "orchain.registry.v1.Agent": {
+      "type": "object",
+      "properties": {
+        "agent_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "agent_id 是 Agent 的全局自增主键，用于查询、运行和索引器关联。"
+        },
+        "owner": {
+          "type": "string",
+          "title": "owner 是 Agent 当前所有者地址，只有该地址可以更新 Agent。"
+        },
+        "name": {
+          "type": "string",
+          "title": "name 是 Agent 展示名称，用于市场列表和详情页。"
+        },
+        "summary": {
+          "type": "string",
+          "title": "summary 是 Agent 简述，用于解释能力和适用场景。"
+        },
+        "agent_type": {
+          "type": "string",
+          "title": "agent_type 是 Agent 类型，例如 text、vision、finance 等分类。"
+        },
+        "cover_uri": {
+          "type": "string",
+          "title": "cover_uri 是封面图或展示资源的链下引用。"
+        },
+        "price_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "price_uor 是 fixed 模式单次调用价格，denom 必须固定为 uor。"
+        },
+        "status": {
+          "type": "string",
+          "title": "status 是 Agent 状态，只允许 active、paused、disabled。"
+        },
+        "metadata_uri": {
+          "type": "string",
+          "title": "metadata_uri 是完整元数据的链下引用。"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "created_at 是创建时的链上 Unix 秒时间。"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "updated_at 是最近更新时间的链上 Unix 秒时间。"
+        },
+        "billing_mode": {
+          "type": "string",
+          "title": "billing_mode 表示 Agent 计费模式，必须显式为 fixed 或 token。"
+        },
+        "base_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "base_uor 是 token 计费模式下每次执行的基础 OR 费用。"
+        },
+        "input_token_rate_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "input_token_rate_uor 是每 token_rate_unit 输入 tokens 消耗的 OR 费用。"
+        },
+        "output_token_rate_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "output_token_rate_uor 是每 token_rate_unit 输出 tokens 消耗的 OR 费用。"
+        },
+        "token_rate_unit": {
+          "type": "string",
+          "format": "uint64",
+          "title": "token_rate_unit 是 token 费率单位，例如 1000 表示按每 1000 tokens 计费。"
+        }
+      },
+      "title": "Agent 是链上登记的 Agent 主记录，保存所有权、价格、状态和链下元数据引用。"
+    },
+    "orchain.registry.v1.Params": {
+      "type": "object",
+      "properties": {
+        "max_agent_name_length": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "max_agent_summary_length": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "max_workflow_name_length": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "max_workflow_summary_length": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "max_agent_type_length": {
+          "type": "string",
+          "format": "uint64",
+          "title": "max_agent_type_length 限制 Agent 分类字段的 Unicode 字符数。"
+        },
+        "max_cover_uri_length": {
+          "type": "string",
+          "format": "uint64",
+          "title": "max_cover_uri_length 限制 Agent 封面 URI 的 Unicode 字符数。"
+        },
+        "max_metadata_uri_length": {
+          "type": "string",
+          "format": "uint64",
+          "title": "max_metadata_uri_length 同时限制 Agent 与 Workflow 元数据 URI 的 Unicode 字符数。"
+        }
+      },
+      "title": "Params 定义模块参数。"
+    },
+    "orchain.registry.v1.QueryAgentResponse": {
+      "type": "object",
+      "properties": {
+        "agent": {
+          "$ref": "#/definitions/orchain.registry.v1.Agent",
+          "title": "agent 是请求的 Agent 记录。"
+        }
+      },
+      "title": "QueryAgentResponse 返回一个 Agent。"
+    },
+    "orchain.registry.v1.QueryAgentsByOwnerResponse": {
+      "type": "object",
+      "properties": {
+        "agents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.registry.v1.Agent"
+          },
+          "title": "agents 是按 owner 过滤后的 Agent 记录。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryAgentsByOwnerResponse 返回某个地址拥有的 Agent 记录。"
+    },
+    "orchain.registry.v1.QueryAgentsResponse": {
+      "type": "object",
+      "properties": {
+        "agents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.registry.v1.Agent"
+          },
+          "title": "agents 是分页后的 Agent 记录。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryAgentsResponse 返回 Agent 记录和分页元数据。"
+    },
+    "orchain.registry.v1.QueryParamsResponse": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "$ref": "#/definitions/orchain.registry.v1.Params",
+          "title": "params 保存当前模块的全部参数。"
+        }
+      },
+      "title": "QueryParamsResponse 是 Query/Params RPC 方法的响应类型。"
+    },
+    "orchain.registry.v1.QueryWorkflowResponse": {
+      "type": "object",
+      "properties": {
+        "workflow": {
+          "$ref": "#/definitions/orchain.registry.v1.Workflow",
+          "title": "workflow 是请求的 Workflow 记录。"
+        }
+      },
+      "title": "QueryWorkflowResponse 返回一个 Workflow。"
+    },
+    "orchain.registry.v1.QueryWorkflowsByOwnerResponse": {
+      "type": "object",
+      "properties": {
+        "workflows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.registry.v1.Workflow"
+          },
+          "title": "workflows 是按 owner 过滤后的 Workflow 记录。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryWorkflowsByOwnerResponse 返回某个地址拥有的 Workflow 记录。"
+    },
+    "orchain.registry.v1.QueryWorkflowsResponse": {
+      "type": "object",
+      "properties": {
+        "workflows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.registry.v1.Workflow"
+          },
+          "title": "workflows 是分页后的 Workflow 记录。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryWorkflowsResponse 返回 Workflow 记录和分页元数据。"
+    },
+    "orchain.registry.v1.Workflow": {
+      "type": "object",
+      "properties": {
+        "workflow_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "workflow_id 是 Workflow 的全局自增主键。"
+        },
+        "owner": {
+          "type": "string",
+          "title": "owner 是 Workflow 当前所有者地址，只有该地址可以更新 Workflow。"
+        },
+        "name": {
+          "type": "string",
+          "title": "name 是 Workflow 展示名称。"
+        },
+        "summary": {
+          "type": "string",
+          "title": "summary 是 Workflow 简述。"
+        },
+        "price_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "price_uor 是 Workflow 成功完成并交付结果时直接扣除的固定 OR 价格。"
+        },
+        "step_count": {
+          "type": "integer",
+          "format": "int64",
+          "title": "step_count 是 Workflow 步骤数量。"
+        },
+        "status": {
+          "type": "string",
+          "title": "status 是 Workflow 状态，只允许 active、paused、disabled。"
+        },
+        "metadata_uri": {
+          "type": "string",
+          "title": "metadata_uri 是完整工作流定义的链下引用。"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "created_at 是创建时的链上 Unix 秒时间。"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "updated_at 是最近更新时间的链上 Unix 秒时间。"
+        }
+      },
+      "title": "Workflow 是链上登记的工作流主记录，保存价格、步骤数、状态和元数据引用。"
+    },
+    "orchain.resource.v1.LeaseRecord": {
+      "type": "object",
+      "properties": {
+        "lease_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "lease_id 是租赁记录自增主键。"
+        },
+        "resource_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "resource_id 是被租赁的资源 ID。"
+        },
+        "lessee": {
+          "type": "string",
+          "title": "lessee 是租赁方地址。"
+        },
+        "status": {
+          "type": "string",
+          "title": "status 是租赁状态，允许 created、active、expired、cancelled。"
+        },
+        "operator": {
+          "type": "string",
+          "title": "operator 是最近一次回写租赁状态的平台资源执行器账号。"
+        },
+        "start_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "start_at 是租赁开始时间。"
+        },
+        "end_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "end_at 是租赁结束时间。"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "created_at 是创建时的链上 Unix 秒时间。"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "updated_at 是最近更新时间的链上 Unix 秒时间。"
+        },
+        "payee": {
+          "type": "string",
+          "title": "payee 是创建 Lease 时的 Resource owner 收款快照。"
+        },
+        "billing_period": {
+          "type": "string",
+          "title": "billing_period 只允许 month 或 year。"
+        },
+        "period_count": {
+          "type": "integer",
+          "format": "int64",
+          "title": "period_count 是本次购买的固定套餐周期数量。"
+        },
+        "unit_price_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "unit_price_uor 是创建时选中套餐的权威单价快照。"
+        },
+        "total_price_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "total_price_uor 是创建时全额转入 Resource 模块账户的托管总价。"
+        },
+        "paid_out_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "paid_out_uor 是激活时已经从托管账户一次性支付给 payee 的金额。"
+        },
+        "refunded_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "refunded_uor 是已经从托管账户退还 lessee 的累计金额。"
+        },
+        "term_seconds": {
+          "type": "string",
+          "format": "int64",
+          "title": "term_seconds 是固定套餐换算后的总履约秒数。"
+        },
+        "activation_deadline": {
+          "type": "string",
+          "format": "int64",
+          "title": "activation_deadline 是 created Lease 必须完成开通的 Unix 秒截止时间。"
+        },
+        "terminated_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "terminated_at 是异常终止发生的 Unix 秒时间；非异常终止保持 0。"
+        },
+        "termination_reason": {
+          "type": "string",
+          "title": "termination_reason 记录取消、开通失败、超时或异常终止原因。"
+        }
+      },
+      "title": "LeaseRecord 是一次资源租赁关系的链上主记录。"
+    },
+    "orchain.resource.v1.Params": {
+      "type": "object",
+      "properties": {
+        "max_resource_name_length": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "max_region_length": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "default_resource_operator": {
+          "type": "string",
+          "title": "default_resource_operator 是唯一官方资源卖方兼 Lease 履约执行器地址。"
+        },
+        "activation_timeout_seconds": {
+          "type": "string",
+          "format": "uint64",
+          "title": "activation_timeout_seconds 是 created Lease 等待 operator 开通的最长共识秒数。"
+        },
+        "max_month_period_count": {
+          "type": "integer",
+          "format": "int64",
+          "title": "max_month_period_count 是单笔包月 Lease 允许购买的最大周期数。"
+        },
+        "max_year_period_count": {
+          "type": "integer",
+          "format": "int64",
+          "title": "max_year_period_count 是单笔包年 Lease 允许购买的最大周期数。"
+        }
+      },
+      "title": "Params 定义模块参数。"
+    },
+    "orchain.resource.v1.QueryLeaseResponse": {
+      "type": "object",
+      "properties": {
+        "lease": {
+          "$ref": "#/definitions/orchain.resource.v1.LeaseRecord",
+          "title": "lease 是请求的租赁。"
+        }
+      },
+      "title": "QueryLeaseResponse 返回一个 LeaseRecord。"
+    },
+    "orchain.resource.v1.QueryLeasesResponse": {
+      "type": "object",
+      "properties": {
+        "leases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.resource.v1.LeaseRecord"
+          },
+          "title": "leases 是分页后的租赁记录。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryLeasesResponse 返回 LeaseRecord 和分页元数据。"
+    },
+    "orchain.resource.v1.QueryParamsResponse": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "$ref": "#/definitions/orchain.resource.v1.Params",
+          "title": "params 保存当前模块的全部参数。"
+        }
+      },
+      "title": "QueryParamsResponse 是 Query/Params RPC 方法的响应类型。"
+    },
+    "orchain.resource.v1.QueryResourceResponse": {
+      "type": "object",
+      "properties": {
+        "resource": {
+          "$ref": "#/definitions/orchain.resource.v1.ResourceListing",
+          "title": "resource 是请求的资源。"
+        }
+      },
+      "title": "QueryResourceResponse 返回一个 ResourceListing。"
+    },
+    "orchain.resource.v1.QueryResourcesResponse": {
+      "type": "object",
+      "properties": {
+        "resources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.resource.v1.ResourceListing"
+          },
+          "title": "resources 是分页后的资源记录。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryResourcesResponse 返回 ResourceListing 和分页元数据。"
+    },
+    "orchain.resource.v1.ResourceListing": {
+      "type": "object",
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "resource_id 是资源挂牌自增主键。"
+        },
+        "owner": {
+          "type": "string",
+          "title": "owner 是创建挂牌时固化的官方 Resource Operator 地址。"
+        },
+        "name": {
+          "type": "string",
+          "title": "name 是资源展示名称。"
+        },
+        "region": {
+          "type": "string",
+          "title": "region 是资源所在地域。"
+        },
+        "spec_summary": {
+          "type": "string",
+          "title": "spec_summary 是资源规格摘要。"
+        },
+        "status": {
+          "type": "string",
+          "title": "status 是资源状态，允许 available、leased、disabled。"
+        },
+        "capacity_slots": {
+          "type": "integer",
+          "format": "int64",
+          "title": "capacity_slots 是资源容量槽位数量。"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "created_at 是创建时的链上 Unix 秒时间。"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "updated_at 是最近更新时间的链上 Unix 秒时间。"
+        },
+        "monthly_price_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "monthly_price_uor 是一个固定 30 天包月周期的权威价格。"
+        },
+        "yearly_price_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "yearly_price_uor 是一个固定 365 天包年周期的权威价格。"
+        },
+        "payout_address": {
+          "type": "string",
+          "title": "payout_address 是新 Lease 创建时固化的指定收款钱包；它与管理资源的 owner 可以不同。"
+        }
+      },
+      "title": "ResourceListing 是可租赁资源的链上挂牌主记录。"
+    },
+    "orchain.run.v1.Params": {
+      "type": "object",
+      "properties": {
+        "max_input_uri_length": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "max_result_uri_length": {
+          "type": "string",
+          "format": "uint64"
+        },
+        "run_timeout_seconds": {
+          "type": "string",
+          "format": "uint64",
+          "description": "字段号 3 沿用原 run_timeout_blocks 的编号。本次升级允许重置链数据，\n可以直接切换字段语义，同时避免无意义地占用新的 protobuf 字段号。",
+          "title": "run_timeout_seconds 是 Run 从创建到自动失败的最大自然时间，单位为秒。"
+        },
+        "default_run_operator": {
+          "type": "string"
+        }
+      },
+      "title": "Params 定义模块参数。"
+    },
+    "orchain.run.v1.QueryParamsResponse": {
+      "type": "object",
+      "properties": {
+        "params": {
+          "$ref": "#/definitions/orchain.run.v1.Params",
+          "title": "params 保存当前模块的全部参数。"
+        }
+      },
+      "title": "QueryParamsResponse 是 Query/Params RPC 方法的响应类型。"
+    },
+    "orchain.run.v1.QueryRecentRunsResponse": {
+      "type": "object",
+      "properties": {
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.run.v1.Run"
+          },
+          "title": "runs 是最近 Run 记录，按最新优先排序。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryRecentRunsResponse 返回最近创建的 Run。"
+    },
+    "orchain.run.v1.QueryRunAuthorizationByIDResponse": {
+      "type": "object",
+      "properties": {
+        "authorization_view": {
+          "$ref": "#/definitions/orchain.run.v1.RunAuthorizationView",
+          "title": "authorization_view 包含持久化授权、动态状态和钱包可用余额。"
+        }
+      },
+      "title": "QueryRunAuthorizationByIDResponse 返回历史授权动态视图。"
+    },
+    "orchain.run.v1.QueryRunAuthorizationByOwnerResponse": {
+      "type": "object",
+      "properties": {
+        "authorization_view": {
+          "$ref": "#/definitions/orchain.run.v1.RunAuthorizationView",
+          "title": "authorization_view 包含持久化授权、动态状态和钱包可用余额。"
+        }
+      },
+      "title": "QueryRunAuthorizationByOwnerResponse 返回当前授权动态视图。"
+    },
+    "orchain.run.v1.QueryRunAuthorizationChargesResponse": {
+      "type": "object",
+      "properties": {
+        "charges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.run.v1.RunUsageCharge"
+          },
+          "title": "charges 按授权索引稳定分页。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryRunAuthorizationChargesResponse 返回授权消费流水。"
+    },
+    "orchain.run.v1.QueryRunAuthorizationsResponse": {
+      "type": "object",
+      "properties": {
+        "authorization_views": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.run.v1.RunAuthorizationView"
+          }
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse"
+        }
+      },
+      "title": "QueryRunAuthorizationsResponse 返回授权动态视图。"
+    },
+    "orchain.run.v1.QueryRunChargeResponse": {
+      "type": "object",
+      "properties": {
+        "charge": {
+          "$ref": "#/definitions/orchain.run.v1.RunUsageCharge"
+        }
+      },
+      "title": "QueryRunChargeResponse 返回唯一扣费流水。"
+    },
+    "orchain.run.v1.QueryRunChargesResponse": {
+      "type": "object",
+      "properties": {
+        "charges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.run.v1.RunUsageCharge"
+          },
+          "title": "charges 按 usage_sequence 稳定分页。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryRunChargesResponse 返回 Run 消费流水。"
+    },
+    "orchain.run.v1.QueryRunResponse": {
+      "type": "object",
+      "properties": {
+        "run": {
+          "$ref": "#/definitions/orchain.run.v1.Run",
+          "title": "run 是请求的 Run 记录。"
+        }
+      },
+      "title": "QueryRunResponse 返回一个 Run。"
+    },
+    "orchain.run.v1.QueryRunUsageChargesResponse": {
+      "type": "object",
+      "properties": {
+        "charges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.run.v1.RunUsageCharge"
+          }
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse"
+        }
+      },
+      "title": "QueryRunUsageChargesResponse 返回全部扣费流水。"
+    },
+    "orchain.run.v1.QueryRunsByCreatorResponse": {
+      "type": "object",
+      "properties": {
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.run.v1.Run"
+          },
+          "title": "runs 是过滤后的 Run 记录。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryRunsByCreatorResponse 返回某个地址创建的 Run。"
+    },
+    "orchain.run.v1.QueryRunsByOperatorResponse": {
+      "type": "object",
+      "properties": {
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.run.v1.Run"
+          },
+          "title": "runs 是过滤后的 Run 记录。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryRunsByOperatorResponse 返回最近由某个 operator 更新的 Run。"
+    },
+    "orchain.run.v1.QueryRunsByTargetResponse": {
+      "type": "object",
+      "properties": {
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "$ref": "#/definitions/orchain.run.v1.Run"
+          },
+          "title": "runs 是过滤后的 Run 记录。"
+        },
+        "pagination": {
+          "$ref": "#/definitions/cosmos.base.query.v1beta1.PageResponse",
+          "title": "pagination 描述响应分页信息。"
+        }
+      },
+      "title": "QueryRunsByTargetResponse 返回某个 Agent 或 Workflow 目标的 Run。"
+    },
+    "orchain.run.v1.Run": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "run_id 是运行记录自增主键。"
+        },
+        "creator": {
+          "type": "string",
+          "title": "creator 是发起运行的用户地址。"
+        },
+        "run_type": {
+          "type": "string",
+          "title": "run_type 区分 agent 或 workflow。"
+        },
+        "target_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "target_id 是 Agent 或 Workflow 的目标对象 ID。"
+        },
+        "input_hash": {
+          "type": "string",
+          "title": "input_hash 是输入内容摘要。"
+        },
+        "input_uri": {
+          "type": "string",
+          "title": "input_uri 是输入内容链下引用。"
+        },
+        "status": {
+          "type": "string",
+          "title": "status 是运行状态。"
+        },
+        "result_uri": {
+          "type": "string",
+          "title": "result_uri 是执行结果链下引用。"
+        },
+        "result_hash": {
+          "type": "string",
+          "title": "result_hash 是执行结果摘要。"
+        },
+        "operator": {
+          "type": "string",
+          "title": "operator 是最近一次回写状态或结果的平台执行器账号。"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "created_at 是创建时的链上 Unix 秒时间。"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "updated_at 是最近更新时间的链上 Unix 秒时间。"
+        },
+        "input_tokens": {
+          "type": "string",
+          "format": "uint64",
+          "title": "input_tokens 是链上已确认的累计文本模型输入 token 数。"
+        },
+        "output_tokens": {
+          "type": "string",
+          "format": "uint64",
+          "title": "output_tokens 是链上已确认的累计文本模型输出 token 数。"
+        },
+        "billing_mode": {
+          "type": "string",
+          "title": "billing_mode 是创建 Run 时从 Agent 快照下来的计费模式，避免 Agent 后续改价影响已创建 Run。"
+        },
+        "base_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "base_uor 是 token 计费模式的创建时基础 OR 费用快照。"
+        },
+        "input_token_rate_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "input_token_rate_uor 是创建时 input token 阶梯 OR 单价快照。"
+        },
+        "output_token_rate_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "output_token_rate_uor 是创建时 output token 阶梯 OR 单价快照。"
+        },
+        "token_rate_unit": {
+          "type": "string",
+          "format": "uint64",
+          "title": "token_rate_unit 是创建时每个 token 计费阶梯的 token 数快照。"
+        },
+        "payee": {
+          "type": "string",
+          "title": "payee 是创建 Run 时锁定的 Agent 或 Workflow owner 收款地址快照。"
+        },
+        "created_height": {
+          "type": "string",
+          "format": "int64",
+          "title": "created_height 是创建 Run 时的链上区块高度，仅用于审计和排障，不参与超时判断。"
+        },
+        "authorization_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "authorization_id 是创建 Run 时绑定的全局消费授权编号；后续不得改绑新授权。"
+        },
+        "charged_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "charged_uor 是本 Run 已从用户钱包实际扣除并支付给 payee 的累计 OR。"
+        },
+        "price_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "price_uor 是 fixed Agent / Workflow 在创建 Run 时锁定的固定价格快照。"
+        },
+        "last_usage_sequence": {
+          "type": "string",
+          "format": "uint64",
+          "title": "last_usage_sequence 是最后一笔已确认消费流水的严格递增序号。"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "int64",
+          "description": "后续即使治理修改默认超时参数，已经创建的 Run 也不会被追溯改变。",
+          "title": "expires_at 是 Run 创建时一次性计算并固化的绝对过期时间（Unix 秒）。"
+        }
+      },
+      "title": "Run 是 AgentRun / WorkflowRun 的统一链上主记录。"
+    },
+    "orchain.run.v1.RunAuthorizationView": {
+      "type": "object",
+      "properties": {
+        "authorization": {
+          "$ref": "#/definitions/orchain.run.v1.RunSpendAuthorization",
+          "title": "authorization 是持久化授权主记录。"
+        },
+        "status": {
+          "type": "string",
+          "title": "status 按 revoked、expired、exhausted、active 优先级动态计算。"
+        },
+        "remaining_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "remaining_uor 等于 spend_limit_uor 减 spent_uor，不重复落库。"
+        },
+        "wallet_spendable_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "wallet_spendable_uor 是查询时 owner 在 x/bank 的可消费 OR。"
+        },
+        "usable_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "usable_uor 是 remaining_uor 与 wallet_spendable_uor 的较小值。"
+        },
+        "is_current": {
+          "type": "boolean",
+          "title": "is_current 表示该历史授权是否仍是 owner 的当前授权指针。"
+        }
+      },
+      "title": "RunAuthorizationView 是查询时动态组合授权、状态和钱包可用余额的视图。"
+    },
+    "orchain.run.v1.RunSpendAuthorization": {
+      "type": "object",
+      "properties": {
+        "authorization_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "authorization_id 是不可复用的授权自增编号。"
+        },
+        "owner": {
+          "type": "string",
+          "title": "owner 是授权所有者，也是管理授权和创建 Run 的用户。"
+        },
+        "spend_limit_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "spend_limit_uor 是授权生命周期内允许累计消费的 OR 上限。"
+        },
+        "spent_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "spent_uor 是该授权全部 Run 已经成功扣除的累计 OR。"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "created_at 是授权创建时的链上 Unix 秒时间。"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "updated_at 是授权最近修改时的链上 Unix 秒时间。"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "expires_at 是授权失效的 Unix 秒时间，到点后状态动态变为 expired。"
+        },
+        "revoked_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "revoked_at 为 0 表示未撤销，非零表示用户永久撤销的链上 Unix 秒时间。"
+        },
+        "allow_platform_run_creation": {
+          "type": "boolean",
+          "title": "allow_platform_run_creation 表示当前 DefaultRunOperator 是否可为 owner 代建 Agent Run。"
+        }
+      },
+      "title": "RunSpendAuthorization 是一个用户供全部 AgentRun / WorkflowRun 共用的消费授权生命周期。"
+    },
+    "orchain.run.v1.RunUsageCharge": {
+      "type": "object",
+      "properties": {
+        "authorization_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "authorization_id 标识被消费的授权生命周期。"
+        },
+        "run_id": {
+          "type": "string",
+          "format": "uint64",
+          "title": "run_id 标识产生本次消费的 Run。"
+        },
+        "usage_sequence": {
+          "type": "string",
+          "format": "uint64",
+          "title": "usage_sequence 是 Run 内严格递增且唯一的消费序号。"
+        },
+        "charged_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "charged_uor 是本次新增扣除并支付给 payee 的 OR。"
+        },
+        "run_charged_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "run_charged_uor 是本次交易后的 Run 累计消费。"
+        },
+        "authorization_spent_uor": {
+          "$ref": "#/definitions/cosmos.base.v1beta1.Coin",
+          "title": "authorization_spent_uor 是本次交易后的授权累计消费。"
+        },
+        "cumulative_input_tokens": {
+          "type": "string",
+          "format": "uint64",
+          "title": "cumulative_input_tokens 是本次交易确认后的 Run 累计输入 token。"
+        },
+        "cumulative_output_tokens": {
+          "type": "string",
+          "format": "uint64",
+          "title": "cumulative_output_tokens 是本次交易确认后的 Run 累计输出 token。"
+        },
+        "result_hash": {
+          "type": "string",
+          "title": "result_hash 是本次链下结果承诺，不保存结果正文。"
+        },
+        "charged_at": {
+          "type": "string",
+          "format": "int64",
+          "title": "charged_at 是扣费确认时的链上 Unix 秒时间。"
+        }
+      },
+      "title": "RunUsageCharge 是一笔已原子完成 Bank 转账和累计更新的消费审计记录。"
+    }
+  },
+  "tags": [
+    {
+      "name": "Query"
+    },
+    {
+      "name": "Msg"
+    }
+  ]
+}

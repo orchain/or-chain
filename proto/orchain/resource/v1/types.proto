@@ -1,0 +1,118 @@
+syntax = "proto3";
+package orchain.resource.v1;
+
+import "cosmos_proto/cosmos.proto";
+import "cosmos/base/v1beta1/coin.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "orchain/x/resource/types";
+
+// ResourceListing 是可租赁资源的链上挂牌主记录。
+message ResourceListing {
+  // v4 已删除单一固定租约价格；旧编号和名称永久保留，防止 wire 字段被误复用。
+  reserved 6;
+  reserved "lease_price_uor";
+
+  // resource_id 是资源挂牌自增主键。
+  uint64 resource_id = 1;
+
+  // owner 是创建挂牌时固化的官方 Resource Operator 地址。
+  string owner = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // name 是资源展示名称。
+  string name = 3;
+
+  // region 是资源所在地域。
+  string region = 4;
+
+  // spec_summary 是资源规格摘要。
+  string spec_summary = 5;
+
+  // status 是资源状态，允许 available、leased、disabled。
+  string status = 7;
+
+  // capacity_slots 是资源容量槽位数量。
+  uint32 capacity_slots = 8;
+
+  // created_at 是创建时的链上 Unix 秒时间。
+  int64 created_at = 9;
+
+  // updated_at 是最近更新时间的链上 Unix 秒时间。
+  int64 updated_at = 10;
+
+  // monthly_price_uor 是一个固定 30 天包月周期的权威价格。
+  cosmos.base.v1beta1.Coin monthly_price_uor = 11 [(gogoproto.nullable) = false];
+
+  // yearly_price_uor 是一个固定 365 天包年周期的权威价格。
+  cosmos.base.v1beta1.Coin yearly_price_uor = 12 [(gogoproto.nullable) = false];
+
+  // payout_address 是新 Lease 创建时固化的指定收款钱包；它与管理资源的 owner 可以不同。
+  string payout_address = 13 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+// LeaseRecord 是一次资源租赁关系的链上主记录。
+message LeaseRecord {
+  // lease_id 是租赁记录自增主键。
+  uint64 lease_id = 1;
+
+  // resource_id 是被租赁的资源 ID。
+  uint64 resource_id = 2;
+
+  // lessee 是租赁方地址。
+  string lessee = 3 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // status 是租赁状态，允许 created、active、expired、cancelled。
+  string status = 4;
+
+  // operator 是最近一次回写租赁状态的平台资源执行器账号。
+  string operator = 5 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // start_at 是租赁开始时间。
+  int64 start_at = 6;
+
+  // end_at 是租赁结束时间。
+  int64 end_at = 7;
+
+  // created_at 是创建时的链上 Unix 秒时间。
+  int64 created_at = 8;
+
+  // updated_at 是最近更新时间的链上 Unix 秒时间。
+  int64 updated_at = 9;
+
+  // payee 是创建 Lease 时的 Resource owner 收款快照。
+  string payee = 10 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // billing_period 只允许 month 或 year。
+  string billing_period = 11;
+
+  // period_count 是本次购买的固定套餐周期数量。
+  uint32 period_count = 12;
+
+  // unit_price_uor 是创建时选中套餐的权威单价快照。
+  cosmos.base.v1beta1.Coin unit_price_uor = 13 [(gogoproto.nullable) = false];
+
+  // total_price_uor 是创建时全额转入 Resource 模块账户的托管总价。
+  cosmos.base.v1beta1.Coin total_price_uor = 14 [(gogoproto.nullable) = false];
+
+  // paid_out_uor 是激活时已经从托管账户一次性支付给 payee 的金额。
+  cosmos.base.v1beta1.Coin paid_out_uor = 15 [(gogoproto.nullable) = false];
+
+  // refunded_uor 是已经从托管账户退还 lessee 的累计金额。
+  cosmos.base.v1beta1.Coin refunded_uor = 16 [(gogoproto.nullable) = false];
+
+  // 激活即全额直付后不再存在按履约秒数计算的最终收益；保留旧字段墓碑防止 wire 编号被复用。
+  reserved 17;
+  reserved "final_earned_uor";
+
+  // term_seconds 是固定套餐换算后的总履约秒数。
+  int64 term_seconds = 18;
+
+  // activation_deadline 是 created Lease 必须完成开通的 Unix 秒截止时间。
+  int64 activation_deadline = 19;
+
+  // terminated_at 是异常终止发生的 Unix 秒时间；非异常终止保持 0。
+  int64 terminated_at = 20;
+
+  // termination_reason 记录取消、开通失败、超时或异常终止原因。
+  string termination_reason = 21;
+}

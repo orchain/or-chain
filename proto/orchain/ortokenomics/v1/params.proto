@@ -1,0 +1,31 @@
+syntax = "proto3";
+package orchain.ortokenomics.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "orchain/x/ortokenomics/types";
+
+// Params 保存所有会改变未来 OR 网络安全奖励或质押准入结果的链上参数。
+// 大整数和小数使用规范十进制字符串，避免浮点数进入共识路径。
+message Params {
+  option (amino.name) = "orchain/x/ortokenomics/Params";
+  option (gogoproto.equal) = true;
+
+  string mint_denom = 1;
+  uint64 reward_epoch_seconds = 2;
+  string stake_unit_uor = 3;
+  string base_epoch_reward_uor = 4;
+  string reward_multiplier = 5;
+  string annual_mint_cap = 6;
+  string min_validator_self_bond_uor = 7;
+  string public_delegation_threshold_uor = 8;
+  string commission_min = 9;
+  string commission_max = 10;
+  string commission_default = 11;
+  uint64 commission_update_seconds = 12;
+  string commission_max_change = 13;
+  uint64 unbonding_seconds = 14;
+  uint32 max_validators = 15;
+  bool paused = 16;
+}

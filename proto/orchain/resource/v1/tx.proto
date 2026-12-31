@@ -1,0 +1,214 @@
+syntax = "proto3";
+package orchain.resource.v1;
+
+import "amino/amino.proto";
+import "cosmos/msg/v1/msg.proto";
+import "cosmos/base/v1beta1/coin.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+import "orchain/resource/v1/params.proto";
+
+option go_package = "orchain/x/resource/types";
+
+// Msg 定义模块交易服务。
+service Msg {
+  option (cosmos.msg.v1.service) = true;
+
+  // RegisterResource 仅允许默认 Resource Operator 注册新的官方资源挂牌。
+  rpc RegisterResource(MsgRegisterResource) returns (MsgRegisterResourceResponse);
+
+  // UpdateResource 仅允许默认 Resource Operator 更新官方资源的可变字段。
+  rpc UpdateResource(MsgUpdateResource) returns (MsgUpdateResourceResponse);
+
+  // CreateLease 创建资源租赁记录。
+  rpc CreateLease(MsgCreateLease) returns (MsgCreateLeaseResponse);
+
+  // ActivateLease 由默认资源执行器确认服务器已经真实开通。
+  rpc ActivateLease(MsgActivateLease) returns (MsgActivateLeaseResponse);
+
+  // CancelLease 仅允许默认资源执行器取消 created Lease，并把托管款全额退给链上记录的 lessee。
+  rpc CancelLease(MsgCancelLease) returns (MsgCancelLeaseResponse);
+
+  // TerminateLease 由默认资源执行器按受限原因终止租赁；仅 created 开通失败会全额退款。
+  rpc TerminateLease(MsgTerminateLease) returns (MsgTerminateLeaseResponse);
+
+  // UpdateParams 由当前 Tokenomics Admin 本人签名更新完整模块参数。
+  // Admin 接受交接后，三个业务模块同步使用新身份。
+  rpc UpdateParams(MsgUpdateParams) returns (MsgUpdateParamsResponse);
+}
+
+// MsgRegisterResource 注册新的资源挂牌。
+message MsgRegisterResource {
+  // v4 用月价和年价替代旧固定价；旧编号和名称永久保留，防止 wire 字段被误复用。
+  reserved 5;
+  reserved "lease_price_uor";
+
+  option (cosmos.msg.v1.signer) = "creator";
+  option (amino.name) = "orchain/x/resource/MsgRegisterResource";
+
+  // creator 必须等于链上当前 default_resource_operator，成功后同时固化为 owner。
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // name 是资源展示名称。
+  string name = 2;
+  // region 是资源所在地域。
+  string region = 3;
+  // spec_summary 描述资源容量和规格。
+  string spec_summary = 4;
+  // capacity_slots 是可用容量槽位数量。
+  uint32 capacity_slots = 6;
+  // monthly_price_uor 是固定 30 天包月套餐价格。
+  cosmos.base.v1beta1.Coin monthly_price_uor = 7 [(gogoproto.nullable) = false];
+  // yearly_price_uor 是固定 365 天包年套餐价格。
+  cosmos.base.v1beta1.Coin yearly_price_uor = 8 [(gogoproto.nullable) = false];
+  // payout_address 是服务器激活后一次性接收全部租金的指定钱包。
+  string payout_address = 9 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+// MsgRegisterResourceResponse 返回新资源 ID。
+message MsgRegisterResourceResponse {
+  // resource_id 是新创建 ResourceListing 的主键。
+  uint64 resource_id = 1;
+}
+
+// MsgUpdateResource 更新资源挂牌。
+message MsgUpdateResource {
+  // v4 用月价和年价替代旧固定价；旧编号和名称永久保留，防止 wire 字段被误复用。
+  reserved 6;
+  reserved "lease_price_uor";
+
+  option (cosmos.msg.v1.signer) = "creator";
+  option (amino.name) = "orchain/x/resource/MsgUpdateResource";
+
+  // creator 必须同时等于链上当前 default_resource_operator 和存量资源 owner。
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // resource_id 标识要更新的资源。
+  uint64 resource_id = 2;
+  // name 是更新后的展示名称。
+  string name = 3;
+  // region 是更新后的地域。
+  string region = 4;
+  // spec_summary 是更新后的规格摘要。
+  string spec_summary = 5;
+  // status 是更新后的资源状态。
+  string status = 7;
+  // capacity_slots 是更新后的容量槽位数量。
+  uint32 capacity_slots = 8;
+  // monthly_price_uor 是更新后的固定 30 天包月套餐价格。
+  cosmos.base.v1beta1.Coin monthly_price_uor = 9 [(gogoproto.nullable) = false];
+  // yearly_price_uor 是更新后的固定 365 天包年套餐价格。
+  cosmos.base.v1beta1.Coin yearly_price_uor = 10 [(gogoproto.nullable) = false];
+  // payout_address 只影响更新后新创建的 Lease，历史 Lease.payee 保持不变。
+  string payout_address = 11 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+}
+
+// MsgUpdateResourceResponse 为空，因为请求中已经提供 resource_id。
+message MsgUpdateResourceResponse {}
+
+// MsgCreateLease 创建资源租赁记录。
+message MsgCreateLease {
+  // v4 由激活区块决定开始时间，并按套餐推导结束时间；调用方不能再直接提交时间戳。
+  reserved 4, 5;
+  reserved "start_at", "end_at";
+
+  option (cosmos.msg.v1.signer) = "creator";
+  option (amino.name) = "orchain/x/resource/MsgCreateLease";
+
+  // creator 是创建租赁的账户。
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // resource_id 标识被租赁的资源。
+  uint64 resource_id = 2;
+  // lessee 是租赁使用方。
+  string lessee = 3 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // billing_period 只允许 month 或 year。
+  string billing_period = 6;
+  // period_count 是购买的固定套餐周期数量。
+  uint32 period_count = 7;
+}
+
+// MsgCreateLeaseResponse 返回新租赁 ID。
+message MsgCreateLeaseResponse {
+  // lease_id 是新创建 LeaseRecord 的主键。
+  uint64 lease_id = 1;
+}
+
+// MsgActivateLease 由默认资源执行器确认服务器已真实开通。
+message MsgActivateLease {
+  option (cosmos.msg.v1.signer) = "operator";
+  option (amino.name) = "orchain/x/resource/MsgActivateLease";
+
+  // operator 必须等于 params.default_resource_operator。
+  string operator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // lease_id 标识要激活的 created Lease。
+  uint64 lease_id = 2;
+}
+
+// MsgActivateLeaseResponse 返回由共识 BlockTime 确定的实际租期。
+message MsgActivateLeaseResponse {
+  // start_at 是真实激活时的链上 Unix 秒时间。
+  int64 start_at = 1;
+  // end_at 是 start_at 加固定套餐总秒数。
+  int64 end_at = 2;
+  // payee 是创建 Lease 时固化的指定收款钱包。
+  string payee = 3 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // paid_out_uor 是本次激活实际一次性支付给 payee 的完整套餐总价。
+  cosmos.base.v1beta1.Coin paid_out_uor = 4 [(gogoproto.nullable) = false];
+}
+
+// MsgCancelLease 由默认资源执行器在确认服务器尚未交付后取消 created Lease。
+message MsgCancelLease {
+  option (cosmos.msg.v1.signer) = "creator";
+  option (amino.name) = "orchain/x/resource/MsgCancelLease";
+
+  // creator 保留原字段名以兼容现有客户端，但必须等于当前 default_resource_operator。
+  string creator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // lease_id 标识要取消的 created Lease。
+  uint64 lease_id = 2;
+}
+
+// MsgCancelLeaseResponse 返回本次实际退款金额。
+message MsgCancelLeaseResponse {
+  cosmos.base.v1beta1.Coin refunded_uor = 1 [(gogoproto.nullable) = false];
+}
+
+// MsgTerminateLease 由默认资源执行器按受限原因终止 Lease。
+message MsgTerminateLease {
+  option (cosmos.msg.v1.signer) = "operator";
+  option (amino.name) = "orchain/x/resource/MsgTerminateLease";
+
+  // operator 必须等于 params.default_resource_operator。
+  string operator = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  // lease_id 标识要终止的 Lease。
+  uint64 lease_id = 2;
+  // reason 只允许状态机定义的 activation_failed、provider_fault 或 platform_emergency。
+  string reason = 3;
+}
+
+// MsgTerminateLeaseResponse 返回已有付款快照与本次退款。
+message MsgTerminateLeaseResponse {
+  // 旧按秒结算字段已删除并永久保留编号。
+  reserved 1;
+  reserved "final_earned_uor";
+  cosmos.base.v1beta1.Coin refunded_uor = 2 [(gogoproto.nullable) = false];
+  // paid_out_uor 是该 Lease 激活时已经支付给 payee 的金额；created 终止时为 0uor。
+  cosmos.base.v1beta1.Coin paid_out_uor = 3 [(gogoproto.nullable) = false];
+}
+
+// MsgUpdateParams 是 Msg/UpdateParams 的请求类型。
+message MsgUpdateParams {
+  option (cosmos.msg.v1.signer) = "authority";
+  option (amino.name) = "orchain/x/resource/MsgUpdateParams";
+
+  // authority 是真实签名的当前 Tokenomics Admin 地址；候选或历史管理员均无权更新。
+  string authority = 1 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // params 定义要更新的模块参数。
+  //
+  // 注意：必须提供全部参数。
+  Params params = 2 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// MsgUpdateParamsResponse 定义执行 MsgUpdateParams 后的响应结构。
+message MsgUpdateParamsResponse {}

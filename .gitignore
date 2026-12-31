@@ -1,0 +1,34 @@
+# 节点二进制、临时模块副本与测试产物
+/build/
+/bin/
+/release/
+/originsd
+.cache/
+.tmp/
+__pycache__/
+*.test
+*.out
+*.prof
+*.coverprofile
+
+# 本地节点数据、钱包密钥与运行时配置
+.ignite/
+/config.local.yml
+.origins/
+data/
+localnet/
+.localnet/
+keyring-*/
+priv_validator_key.json
+node_key.json
+key_seed.json
+*.pem
+*.key
+.env
+.env.*
+*.log
+
+# 系统与编辑器生成的本地文件
+.DS_Store
+.idea/
+.vscode/

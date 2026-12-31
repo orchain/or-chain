@@ -1,0 +1,25 @@
+syntax = "proto3";
+package orchain.ortokenomics.v1;
+
+import "amino/amino.proto";
+import "cosmos_proto/cosmos.proto";
+import "gogoproto/gogo.proto";
+import "orchain/ortokenomics/v1/params.proto";
+import "orchain/ortokenomics/v1/types.proto";
+
+option go_package = "orchain/x/ortokenomics/types";
+
+// GenesisState 定义 OR Tokenomics 的初始参数、管理员和奖励游标。
+message GenesisState {
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+  string admin = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  string pending_admin = 3 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+  RewardState reward_state = 4 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+  repeated ScheduledExit scheduled_exits = 5 [(gogoproto.nullable) = false];
+}

@@ -1,0 +1,22 @@
+syntax = "proto3";
+package orchain.run.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "orchain/x/run/types";
+
+// Params 定义模块参数。
+message Params {
+  option (amino.name) = "orchain/x/run/Params";
+  option (gogoproto.equal) = true;
+
+  uint64 max_input_uri_length = 1;
+  uint64 max_result_uri_length = 2;
+  // run_timeout_seconds 是 Run 从创建到自动失败的最大自然时间，单位为秒。
+  //
+  // 字段号 3 沿用原 run_timeout_blocks 的编号。本次升级允许重置链数据，
+  // 可以直接切换字段语义，同时避免无意义地占用新的 protobuf 字段号。
+  uint64 run_timeout_seconds = 3;
+  string default_run_operator = 4;
+}

@@ -1,0 +1,1591 @@
+{
+  "chain_id": {
+    "cosmos": "origins-dev-2",
+    "evm": 786002
+  },
+  "denom": {
+    "base": "uor",
+    "display": "orx",
+    "decimals": 18
+  },
+  "native_symbol": "OR",
+  "fee_model": "eip1559",
+  "confirmations": 1,
+  "amount_unit": {
+    "or_base_denom": "uor",
+    "or_decimals": 18
+  },
+  "contracts": {
+    "admin": {
+      "address": "0x0000000000000000000000000000000000000904",
+      "abi": [
+        {
+          "inputs": [],
+          "name": "getAdmin",
+          "outputs": [
+            {
+              "name": "admin",
+              "type": "address"
+            },
+            {
+              "name": "pendingAdmin",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "getRegistryParams",
+          "outputs": [
+            {
+              "name": "maxAgentNameLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxAgentSummaryLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxWorkflowNameLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxWorkflowSummaryLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxAgentTypeLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxCoverUriLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxMetadataUriLength",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "expected",
+              "type": "bytes32"
+            },
+            {
+              "name": "maxAgentNameLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxAgentSummaryLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxWorkflowNameLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxWorkflowSummaryLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxAgentTypeLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxCoverUriLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxMetadataUriLength",
+              "type": "uint64"
+            }
+          ],
+          "name": "updateRegistryParams",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "getRunParams",
+          "outputs": [
+            {
+              "name": "maxInputUriLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxResultUriLength",
+              "type": "uint64"
+            },
+            {
+              "name": "runTimeoutSeconds",
+              "type": "uint64"
+            },
+            {
+              "name": "defaultRunOperator",
+              "type": "address"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "expected",
+              "type": "bytes32"
+            },
+            {
+              "name": "maxInputUriLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxResultUriLength",
+              "type": "uint64"
+            },
+            {
+              "name": "runTimeoutSeconds",
+              "type": "uint64"
+            },
+            {
+              "name": "defaultRunOperator",
+              "type": "address"
+            }
+          ],
+          "name": "updateRunParams",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "getResourceParams",
+          "outputs": [
+            {
+              "name": "maxResourceNameLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxRegionLength",
+              "type": "uint64"
+            },
+            {
+              "name": "defaultResourceOperator",
+              "type": "address"
+            },
+            {
+              "name": "activationTimeoutSeconds",
+              "type": "uint64"
+            },
+            {
+              "name": "maxMonthPeriodCount",
+              "type": "uint32"
+            },
+            {
+              "name": "maxYearPeriodCount",
+              "type": "uint32"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "expected",
+              "type": "bytes32"
+            },
+            {
+              "name": "maxResourceNameLength",
+              "type": "uint64"
+            },
+            {
+              "name": "maxRegionLength",
+              "type": "uint64"
+            },
+            {
+              "name": "defaultResourceOperator",
+              "type": "address"
+            },
+            {
+              "name": "activationTimeoutSeconds",
+              "type": "uint64"
+            },
+            {
+              "name": "maxMonthPeriodCount",
+              "type": "uint32"
+            },
+            {
+              "name": "maxYearPeriodCount",
+              "type": "uint32"
+            }
+          ],
+          "name": "updateResourceParams",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [],
+          "name": "getTokenomicsParams",
+          "outputs": [
+            {
+              "name": "mintDenom",
+              "type": "string"
+            },
+            {
+              "name": "rewardEpochSeconds",
+              "type": "uint64"
+            },
+            {
+              "name": "stakeUnitUor",
+              "type": "string"
+            },
+            {
+              "name": "baseEpochRewardUor",
+              "type": "string"
+            },
+            {
+              "name": "rewardMultiplier",
+              "type": "string"
+            },
+            {
+              "name": "annualMintCap",
+              "type": "string"
+            },
+            {
+              "name": "minValidatorSelfBondUor",
+              "type": "string"
+            },
+            {
+              "name": "publicDelegationThresholdUor",
+              "type": "string"
+            },
+            {
+              "name": "commissionMin",
+              "type": "string"
+            },
+            {
+              "name": "commissionMax",
+              "type": "string"
+            },
+            {
+              "name": "commissionDefault",
+              "type": "string"
+            },
+            {
+              "name": "commissionUpdateSeconds",
+              "type": "uint64"
+            },
+            {
+              "name": "commissionMaxChange",
+              "type": "string"
+            },
+            {
+              "name": "unbondingSeconds",
+              "type": "uint64"
+            },
+            {
+              "name": "maxValidators",
+              "type": "uint32"
+            },
+            {
+              "name": "paused",
+              "type": "bool"
+            },
+            {
+              "name": "parameterVersion",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "view",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "expected",
+              "type": "bytes32"
+            },
+            {
+              "name": "rewardEpochSeconds",
+              "type": "uint64"
+            },
+            {
+              "name": "stakeUnitUor",
+              "type": "string"
+            },
+            {
+              "name": "baseEpochRewardUor",
+              "type": "string"
+            },
+            {
+              "name": "rewardMultiplier",
+              "type": "string"
+            },
+            {
+              "name": "annualMintCap",
+              "type": "string"
+            },
+            {
+              "name": "minValidatorSelfBondUor",
+              "type": "string"
+            },
+            {
+              "name": "publicDelegationThresholdUor",
+              "type": "string"
+            },
+            {
+              "name": "commissionMin",
+              "type": "string"
+            },
+            {
+              "name": "commissionMax",
+              "type": "string"
+            },
+            {
+              "name": "commissionDefault",
+              "type": "string"
+            },
+            {
+              "name": "commissionUpdateSeconds",
+              "type": "uint64"
+            },
+            {
+              "name": "commissionMaxChange",
+              "type": "string"
+            },
+            {
+              "name": "unbondingSeconds",
+              "type": "uint64"
+            },
+            {
+              "name": "maxValidators",
+              "type": "uint32"
+            }
+          ],
+          "name": "updateTokenomicsParams",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "expected",
+              "type": "bytes32"
+            },
+            {
+              "name": "paused",
+              "type": "bool"
+            }
+          ],
+          "name": "setRewardPaused",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "expected",
+              "type": "bytes32"
+            },
+            {
+              "name": "candidate",
+              "type": "address"
+            }
+          ],
+          "name": "proposeAdmin",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "expected",
+              "type": "bytes32"
+            }
+          ],
+          "name": "acceptAdmin",
+          "outputs": [],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "sender",
+              "type": "address"
+            },
+            {
+              "indexed": false,
+              "name": "operation",
+              "type": "string"
+            }
+          ],
+          "name": "AdminAction",
+          "type": "event"
+        }
+      ]
+    },
+    "registry": {
+      "address": "0x0000000000000000000000000000000000000900",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "summary",
+              "type": "string"
+            },
+            {
+              "name": "agentType",
+              "type": "string"
+            },
+            {
+              "name": "coverUri",
+              "type": "string"
+            },
+            {
+              "name": "priceUor",
+              "type": "uint256"
+            },
+            {
+              "name": "metadataUri",
+              "type": "string"
+            },
+            {
+              "name": "billingMode",
+              "type": "string"
+            },
+            {
+              "name": "baseUor",
+              "type": "uint256"
+            },
+            {
+              "name": "inputTokenRateUor",
+              "type": "uint256"
+            },
+            {
+              "name": "outputTokenRateUor",
+              "type": "uint256"
+            },
+            {
+              "name": "tokenRateUnit",
+              "type": "uint64"
+            }
+          ],
+          "name": "registerAgent",
+          "outputs": [
+            {
+              "name": "agentId",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "agentId",
+              "type": "uint64"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "summary",
+              "type": "string"
+            },
+            {
+              "name": "coverUri",
+              "type": "string"
+            },
+            {
+              "name": "priceUor",
+              "type": "uint256"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "metadataUri",
+              "type": "string"
+            },
+            {
+              "name": "billingMode",
+              "type": "string"
+            },
+            {
+              "name": "baseUor",
+              "type": "uint256"
+            },
+            {
+              "name": "inputTokenRateUor",
+              "type": "uint256"
+            },
+            {
+              "name": "outputTokenRateUor",
+              "type": "uint256"
+            },
+            {
+              "name": "tokenRateUnit",
+              "type": "uint64"
+            }
+          ],
+          "name": "updateAgent",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "summary",
+              "type": "string"
+            },
+            {
+              "name": "priceUor",
+              "type": "uint256"
+            },
+            {
+              "name": "stepCount",
+              "type": "uint32"
+            },
+            {
+              "name": "metadataUri",
+              "type": "string"
+            }
+          ],
+          "name": "registerWorkflow",
+          "outputs": [
+            {
+              "name": "workflowId",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "workflowId",
+              "type": "uint64"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "summary",
+              "type": "string"
+            },
+            {
+              "name": "priceUor",
+              "type": "uint256"
+            },
+            {
+              "name": "stepCount",
+              "type": "uint32"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "metadataUri",
+              "type": "string"
+            }
+          ],
+          "name": "updateWorkflow",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "agentId",
+              "type": "uint64"
+            }
+          ],
+          "name": "AgentRegistered",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "agentId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "name": "AgentUpdated",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "workflowId",
+              "type": "uint64"
+            }
+          ],
+          "name": "WorkflowRegistered",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "workflowId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "name": "WorkflowUpdated",
+          "type": "event"
+        }
+      ]
+    },
+    "resource": {
+      "address": "0x0000000000000000000000000000000000000903",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "region",
+              "type": "string"
+            },
+            {
+              "name": "specSummary",
+              "type": "string"
+            },
+            {
+              "name": "payoutAddress",
+              "type": "address"
+            },
+            {
+              "name": "monthlyPriceUor",
+              "type": "uint256"
+            },
+            {
+              "name": "yearlyPriceUor",
+              "type": "uint256"
+            },
+            {
+              "name": "capacitySlots",
+              "type": "uint32"
+            }
+          ],
+          "name": "registerResource",
+          "outputs": [
+            {
+              "name": "resourceId",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "resourceId",
+              "type": "uint64"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "region",
+              "type": "string"
+            },
+            {
+              "name": "specSummary",
+              "type": "string"
+            },
+            {
+              "name": "payoutAddress",
+              "type": "address"
+            },
+            {
+              "name": "monthlyPriceUor",
+              "type": "uint256"
+            },
+            {
+              "name": "yearlyPriceUor",
+              "type": "uint256"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            },
+            {
+              "name": "capacitySlots",
+              "type": "uint32"
+            }
+          ],
+          "name": "updateResource",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "resourceId",
+              "type": "uint64"
+            },
+            {
+              "name": "lessee",
+              "type": "address"
+            },
+            {
+              "name": "billingPeriod",
+              "type": "string"
+            },
+            {
+              "name": "periodCount",
+              "type": "uint32"
+            }
+          ],
+          "name": "createLease",
+          "outputs": [
+            {
+              "name": "leaseId",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "leaseId",
+              "type": "uint64"
+            }
+          ],
+          "name": "activateLease",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "leaseId",
+              "type": "uint64"
+            }
+          ],
+          "name": "cancelLease",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "leaseId",
+              "type": "uint64"
+            },
+            {
+              "name": "reason",
+              "type": "string"
+            }
+          ],
+          "name": "terminateLease",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "resourceId",
+              "type": "uint64"
+            }
+          ],
+          "name": "ResourceRegistered",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "resourceId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "name": "ResourceUpdated",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "leaseId",
+              "type": "uint64"
+            },
+            {
+              "indexed": true,
+              "name": "resourceId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "billingPeriod",
+              "type": "string"
+            },
+            {
+              "indexed": false,
+              "name": "periodCount",
+              "type": "uint32"
+            },
+            {
+              "indexed": false,
+              "name": "totalPriceUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "activationDeadline",
+              "type": "uint64"
+            }
+          ],
+          "name": "LeaseCreated",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "operator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "leaseId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "payee",
+              "type": "address"
+            },
+            {
+              "indexed": false,
+              "name": "paidOutUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "startAt",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "endAt",
+              "type": "uint64"
+            }
+          ],
+          "name": "LeaseActivated",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "lessee",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "leaseId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "reason",
+              "type": "string"
+            },
+            {
+              "indexed": false,
+              "name": "refundedUor",
+              "type": "uint256"
+            }
+          ],
+          "name": "LeaseCancelled",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "operator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "leaseId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "reason",
+              "type": "string"
+            },
+            {
+              "indexed": false,
+              "name": "paidOutUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "refundedUor",
+              "type": "uint256"
+            }
+          ],
+          "name": "LeaseTerminated",
+          "type": "event"
+        }
+      ]
+    },
+    "run": {
+      "address": "0x0000000000000000000000000000000000000902",
+      "abi": [
+        {
+          "inputs": [
+            {
+              "name": "spendLimitUor",
+              "type": "uint256"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint64"
+            },
+            {
+              "name": "allowPlatformRunCreation",
+              "type": "bool"
+            }
+          ],
+          "name": "createRunAuthorization",
+          "outputs": [
+            {
+              "name": "authorizationId",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "authorizationId",
+              "type": "uint64"
+            },
+            {
+              "name": "spendLimitUor",
+              "type": "uint256"
+            },
+            {
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ],
+          "name": "updateRunAuthorization",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "authorizationId",
+              "type": "uint64"
+            },
+            {
+              "name": "allowed",
+              "type": "bool"
+            }
+          ],
+          "name": "setPlatformRunCreation",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "authorizationId",
+              "type": "uint64"
+            }
+          ],
+          "name": "revokeRunAuthorization",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "agentId",
+              "type": "uint64"
+            },
+            {
+              "name": "inputHash",
+              "type": "bytes32"
+            },
+            {
+              "name": "inputUri",
+              "type": "string"
+            }
+          ],
+          "name": "createAgentRun",
+          "outputs": [
+            {
+              "name": "runId",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "user",
+              "type": "address"
+            },
+            {
+              "name": "agentId",
+              "type": "uint64"
+            },
+            {
+              "name": "inputHash",
+              "type": "bytes32"
+            },
+            {
+              "name": "inputUri",
+              "type": "string"
+            }
+          ],
+          "name": "createAgentRunFor",
+          "outputs": [
+            {
+              "name": "runId",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "workflowId",
+              "type": "uint64"
+            },
+            {
+              "name": "inputHash",
+              "type": "bytes32"
+            },
+            {
+              "name": "inputUri",
+              "type": "string"
+            }
+          ],
+          "name": "createWorkflowRun",
+          "outputs": [
+            {
+              "name": "runId",
+              "type": "uint64"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "runId",
+              "type": "uint64"
+            },
+            {
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "name": "updateRunStatus",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "runId",
+              "type": "uint64"
+            },
+            {
+              "name": "usageSequence",
+              "type": "uint64"
+            },
+            {
+              "name": "cumulativeInputTokens",
+              "type": "uint64"
+            },
+            {
+              "name": "cumulativeOutputTokens",
+              "type": "uint64"
+            },
+            {
+              "name": "resultHash",
+              "type": "bytes32"
+            }
+          ],
+          "name": "recordRunUsage",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "inputs": [
+            {
+              "name": "runId",
+              "type": "uint64"
+            },
+            {
+              "name": "resultUri",
+              "type": "string"
+            },
+            {
+              "name": "resultHash",
+              "type": "bytes32"
+            },
+            {
+              "name": "usageSequence",
+              "type": "uint64"
+            },
+            {
+              "name": "cumulativeInputTokens",
+              "type": "uint64"
+            },
+            {
+              "name": "cumulativeOutputTokens",
+              "type": "uint64"
+            }
+          ],
+          "name": "completeRunResult",
+          "outputs": [
+            {
+              "name": "success",
+              "type": "bool"
+            }
+          ],
+          "stateMutability": "nonpayable",
+          "type": "function"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "owner",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "authorizationId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "spendLimitUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ],
+          "name": "RunAuthorizationCreated",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "owner",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "authorizationId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "spendLimitUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "expiresAt",
+              "type": "uint64"
+            }
+          ],
+          "name": "RunAuthorizationUpdated",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "owner",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "authorizationId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "allowed",
+              "type": "bool"
+            }
+          ],
+          "name": "PlatformRunCreationUpdated",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "owner",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "authorizationId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "revokedAt",
+              "type": "uint64"
+            }
+          ],
+          "name": "RunAuthorizationRevoked",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "creator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "payee",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "runId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "authorizationId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "targetId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "runType",
+              "type": "string"
+            },
+            {
+              "indexed": false,
+              "name": "priceUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "billingMode",
+              "type": "string"
+            },
+            {
+              "indexed": false,
+              "name": "baseUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "inputTokenRateUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "outputTokenRateUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "tokenRateUnit",
+              "type": "uint64"
+            }
+          ],
+          "name": "RunCreated",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "operator",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "runId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "status",
+              "type": "string"
+            }
+          ],
+          "name": "RunStatusUpdated",
+          "type": "event"
+        },
+        {
+          "anonymous": false,
+          "inputs": [
+            {
+              "indexed": true,
+              "name": "owner",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "payee",
+              "type": "address"
+            },
+            {
+              "indexed": true,
+              "name": "runId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "authorizationId",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "usageSequence",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "chargedUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "runChargedUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "authorizationSpentUor",
+              "type": "uint256"
+            },
+            {
+              "indexed": false,
+              "name": "cumulativeInputTokens",
+              "type": "uint64"
+            },
+            {
+              "indexed": false,
+              "name": "cumulativeOutputTokens",
+              "type": "uint64"
+            }
+          ],
+          "name": "RunUsageCharged",
+          "type": "event"
+        }
+      ]
+    }
+  },
+  "error_codes": [
+    "ORIGIN_INVALID_ARGUMENT",
+    "ORIGIN_INVALID_AMOUNT",
+    "ORIGIN_UNAUTHORIZED",
+    "ORIGIN_STALE_PARAMS",
+    "ORIGIN_INSUFFICIENT_FUNDS",
+    "ORIGIN_NOT_FOUND",
+    "ORIGIN_INVALID_STATE_TRANSITION",
+    "ORIGIN_ALREADY_SETTLED",
+    "ORIGIN_INTERNAL_ERROR"
+  ]
+}

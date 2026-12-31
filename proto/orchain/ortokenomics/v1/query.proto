@@ -1,0 +1,70 @@
+syntax = "proto3";
+package orchain.ortokenomics.v1;
+
+import "amino/amino.proto";
+import "gogoproto/gogo.proto";
+import "google/api/annotations.proto";
+import "orchain/ortokenomics/v1/params.proto";
+import "orchain/ortokenomics/v1/types.proto";
+
+option go_package = "orchain/x/ortokenomics/types";
+
+// Query 提供经济参数、发行游标、管理员和预约退出只读查询。
+service Query {
+  // Params 查询当前 Tokenomics 参数。
+  rpc Params(QueryParamsRequest) returns (QueryParamsResponse) {
+    option (google.api.http).get = "/origins/ortokenomics/v1/params";
+  }
+  // RewardState 查询当前发行年度和逐块奖励游标。
+  rpc RewardState(QueryRewardStateRequest) returns (QueryRewardStateResponse) {
+    option (google.api.http).get = "/origins/ortokenomics/v1/reward_state";
+  }
+  // Admin 查询当前管理员和待接任管理员。
+  rpc Admin(QueryAdminRequest) returns (QueryAdminResponse) {
+    option (google.api.http).get = "/origins/ortokenomics/v1/admin";
+  }
+  // ScheduledExit 查询指定 Validator 的预约退出记录。
+  rpc ScheduledExit(QueryScheduledExitRequest) returns (QueryScheduledExitResponse) {
+    option (google.api.http).get = "/origins/ortokenomics/v1/scheduled_exits/{validator_address}";
+  }
+}
+
+// QueryParamsRequest 是参数查询请求。
+message QueryParamsRequest {}
+// QueryParamsResponse 返回当前参数。
+message QueryParamsResponse {
+  Params params = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryRewardStateRequest 是奖励状态查询请求。
+message QueryRewardStateRequest {}
+// QueryRewardStateResponse 返回奖励状态。
+message QueryRewardStateResponse {
+  RewardState reward_state = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}
+
+// QueryAdminRequest 是管理员查询请求。
+message QueryAdminRequest {}
+// QueryAdminResponse 返回当前和待接任管理员。
+message QueryAdminResponse {
+  string admin = 1;
+  string pending_admin = 2;
+}
+
+// QueryScheduledExitRequest 指定 Validator 地址。
+message QueryScheduledExitRequest {
+  string validator_address = 1;
+}
+// QueryScheduledExitResponse 返回预约退出记录。
+message QueryScheduledExitResponse {
+  ScheduledExit scheduled_exit = 1 [
+    (gogoproto.nullable) = false,
+    (amino.dont_omitempty) = true
+  ];
+}

@@ -1,0 +1,97 @@
+syntax = "proto3";
+package orchain.registry.v1;
+
+import "cosmos_proto/cosmos.proto";
+import "cosmos/base/v1beta1/coin.proto";
+import "gogoproto/gogo.proto";
+
+option go_package = "orchain/x/registry/types";
+
+// Agent 是链上登记的 Agent 主记录，保存所有权、价格、状态和链下元数据引用。
+message Agent {
+  // 字段 17 曾是单 Run 最大预算；开发链会整体重置，但仍保留编号和名称，
+  // 防止未来维护者在不知情时复用编号并让旧序列化数据产生歧义。
+  reserved 17;
+
+  // agent_id 是 Agent 的全局自增主键，用于查询、运行和索引器关联。
+  uint64 agent_id = 1;
+
+  // owner 是 Agent 当前所有者地址，只有该地址可以更新 Agent。
+  string owner = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // name 是 Agent 展示名称，用于市场列表和详情页。
+  string name = 3;
+
+  // summary 是 Agent 简述，用于解释能力和适用场景。
+  string summary = 4;
+
+  // agent_type 是 Agent 类型，例如 text、vision、finance 等分类。
+  string agent_type = 5;
+
+  // cover_uri 是封面图或展示资源的链下引用。
+  string cover_uri = 6;
+
+  // price_uor 是 fixed 模式单次调用价格，denom 必须固定为 uor。
+  cosmos.base.v1beta1.Coin price_uor = 7 [(gogoproto.nullable) = false];
+
+  // status 是 Agent 状态，只允许 active、paused、disabled。
+  string status = 8;
+
+  // metadata_uri 是完整元数据的链下引用。
+  string metadata_uri = 9;
+
+  // created_at 是创建时的链上 Unix 秒时间。
+  int64 created_at = 10;
+
+  // updated_at 是最近更新时间的链上 Unix 秒时间。
+  int64 updated_at = 11;
+
+  // billing_mode 表示 Agent 计费模式，必须显式为 fixed 或 token。
+  string billing_mode = 12;
+
+  // base_uor 是 token 计费模式下每次执行的基础 OR 费用。
+  cosmos.base.v1beta1.Coin base_uor = 13 [(gogoproto.nullable) = false];
+
+  // input_token_rate_uor 是每 token_rate_unit 输入 tokens 消耗的 OR 费用。
+  cosmos.base.v1beta1.Coin input_token_rate_uor = 14 [(gogoproto.nullable) = false];
+
+  // output_token_rate_uor 是每 token_rate_unit 输出 tokens 消耗的 OR 费用。
+  cosmos.base.v1beta1.Coin output_token_rate_uor = 15 [(gogoproto.nullable) = false];
+
+  // token_rate_unit 是 token 费率单位，例如 1000 表示按每 1000 tokens 计费。
+  uint64 token_rate_unit = 16;
+
+}
+
+// Workflow 是链上登记的工作流主记录，保存价格、步骤数、状态和元数据引用。
+message Workflow {
+  // workflow_id 是 Workflow 的全局自增主键。
+  uint64 workflow_id = 1;
+
+  // owner 是 Workflow 当前所有者地址，只有该地址可以更新 Workflow。
+  string owner = 2 [(cosmos_proto.scalar) = "cosmos.AddressString"];
+
+  // name 是 Workflow 展示名称。
+  string name = 3;
+
+  // summary 是 Workflow 简述。
+  string summary = 4;
+
+  // price_uor 是 Workflow 成功完成并交付结果时直接扣除的固定 OR 价格。
+  cosmos.base.v1beta1.Coin price_uor = 5 [(gogoproto.nullable) = false];
+
+  // step_count 是 Workflow 步骤数量。
+  uint32 step_count = 6;
+
+  // status 是 Workflow 状态，只允许 active、paused、disabled。
+  string status = 7;
+
+  // metadata_uri 是完整工作流定义的链下引用。
+  string metadata_uri = 8;
+
+  // created_at 是创建时的链上 Unix 秒时间。
+  int64 created_at = 9;
+
+  // updated_at 是最近更新时间的链上 Unix 秒时间。
+  int64 updated_at = 10;
+}
